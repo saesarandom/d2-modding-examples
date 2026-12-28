@@ -102,14 +102,16 @@
   }
  ],
  "code": "",
- "status": "Not tried in the game yet",
+ "status": "Works in the game",
  "note": "Each skill level still needs one more character level, so level 25 of a level 30 skill needs character level 54. You also get no extra points: 25 in one skill means 5 fewer elsewhere. The more-skill-points example fits well with it.",
  "versions": {
   "for": "1.10 to 1.14",
   "values_match": [
    "1.14b"
   ],
-  "tested_in_game": [],
-  "note": "The values are from 1.14b. The way the game reads them was checked in the 1.14d source."
+  "tested_in_game": [
+   "1.14d"
+  ],
+  "note": "Tried with the 1.14d build and the data files of 1.14b. The values are from 1.14b. The way the game reads them was checked in the 1.14d source."
  }
 }

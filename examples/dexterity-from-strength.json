@@ -89,14 +89,16 @@
   }
  ],
  "code": "",
- "status": "Not tried in the game yet",
+ "status": "Works in the game",
  "note": "par4 counts in eighths: 2 is 25%, 4 is 50%, 8 is 100%. Strength from other items counts too. The item shows the finished number, for example “+25 to Dexterity”. Swap the stats in op base and op stat1 for other pairs, like Vitality from Energy, but don't make two stats feed each other. ID must be the next free number, so use another one if you also made one of the other new bonuses. Characters who own such an item won't load right in the normal game.",
  "versions": {
   "for": "1.10 to 1.14",
   "values_match": [
    "1.14b"
   ],
-  "tested_in_game": [],
-  "note": "The way the game adds the bonus was read in the 1.14d source."
+  "tested_in_game": [
+   "1.14d"
+  ],
+  "note": "Tried with the 1.14d build and the data files of 1.14b. The way the game adds the bonus was read in the 1.14d source."
  }
 }

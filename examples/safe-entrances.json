@@ -306,14 +306,16 @@
   }
  ],
  "code": "",
- "status": "Not tried in the game yet",
+ "status": "Works in the game",
  "note": "WarpDist is a distance multiplied by itself: 2025 is 45 steps (9 floor tiles), 6400 is 80 steps (16 tiles). The game already has this rule, it is only small. It covers entrances with a warp and the place where you arrive, not the open borders between two areas. Wandering monsters and members of a pack can still stand a bit closer, and monsters can walk there. Very high numbers leave small areas empty.",
  "versions": {
   "for": "1.10 to 1.14",
   "values_match": [
    "1.14b"
   ],
-  "tested_in_game": [],
-  "note": "The values are from 1.14b. The way the game reads them was checked in the 1.14d source."
+  "tested_in_game": [
+   "1.14d"
+  ],
+  "note": "Tried with the 1.14d build and the data files of 1.14b. The values are from 1.14b. The way the game reads them was checked in the 1.14d source."
  }
 }

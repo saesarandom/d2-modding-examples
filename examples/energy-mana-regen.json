@@ -18,12 +18,14 @@
  ],
  "tables": [],
  "code": "diff --git a/Source/D2Game/Player/PlayerModes.cpp b/Source/D2Game/Player/PlayerModes.cpp\nindex 281ca54..9172044 100644\n--- a/Source/D2Game/Player/PlayerModes.cpp\n+++ b/Source/D2Game/Player/PlayerModes.cpp\n@@ -1369,7 +1369,7 @@ static void sPlrModesRegenMana(::UNIT * pUnit) {\n         nBase = 1;\n       }\n \n-      nRegen = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nBase, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANARECOVERYBONUS, 0) + 100, 100);\n+      nRegen = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nBase, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANARECOVERYBONUS, 0) + D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ENERGY, 0) / 5 + 100, 100);\n     }\n \n     nRegen += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANARECOVERY, 0);\ndiff --git a/Source/D2Game/Player/PlayerMsg.cpp b/Source/D2Game/Player/PlayerMsg.cpp\nindex 52ff756..3fd7d3a 100644\n--- a/Source/D2Game/Player/PlayerMsg.cpp\n+++ b/Source/D2Game/Player/PlayerMsg.cpp\n@@ -927,6 +927,7 @@ static uint8_t sGetMPRegen(::UNIT * pUnit) {\n     int nQuotient = nMaxMana / nManaRegen;\n     int nManaMultiplier = nQuotient < 1 ? 1 : nQuotient;\n     int nRecoveryBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANARECOVERYBONUS, 0);\n+    nRecoveryBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ENERGY, 0) / 5; // 0.2% per point\n     int nRecovery = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANARECOVERY, 0);\n     int nFrameMultiplier = nManaMultiplier * (nRecoveryBonus + 100) / 100 + nRecovery;\n     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);\n",
- "status": "Built from the source, not tried in the game",
+ "status": "Works in the game",
  "note": "It adds to the item bonus “Regenerate Mana”, and Energy from items counts too. The game works in whole percents, so you gain 1% for every 5 Energy. For another rate, change the 5 in both files: 0.5% per point is / 2.",
  "versions": {
   "for": "1.14d",
   "values_match": [],
-  "tested_in_game": [],
-  "note": "The patch fits the Redivivus source at commit 195cba8. Other versions need their own patch."
+  "tested_in_game": [
+   "1.14d"
+  ],
+  "note": "Tried with the 1.14d build and the data files of 1.14b. The patch fits the Redivivus source at commit 195cba8. Other versions need their own patch."
  }
 }
