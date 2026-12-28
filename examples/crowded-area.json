@@ -1,0 +1,54 @@
+{
+ "id": "crowded-area",
+ "title": "Fill an area with more monsters",
+ "effect": "The Blood Moor gets about three times the monsters, and skeletons join in.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 2,
+  "effect": 3,
+  "reach": 3,
+  "risk": 2
+ },
+ "steps": [
+  "Change three cells in the Blood Moor row of Levels.txt.",
+  "Start a new game, because monsters are placed when the area loads."
+ ],
+ "tables": [
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 1 - Wilderness 1",
+   "set": [
+    [
+     "MonDen",
+     "520",
+     "1560"
+    ],
+    [
+     "NumMon",
+     "3",
+     "4"
+    ],
+    [
+     "mon4",
+     "",
+     "skeleton1"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "This changes Normal only. Nightmare and Hell use MonDen(N), MonDen(H) and the nmon columns.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c"
+  ],
+  "tested_in_game": [],
+  "note": "Versions before 1.10 lay these tables out differently, so the steps change there."
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "broken-fence",
+ "title": "Break a town fence for good",
+ "effect": "A fence in the first town breaks, and stays broken in every later game with that character.",
+ "how": "Art, map and engine code",
+ "scores": {
+  "skill": 5,
+  "work": 5,
+  "effect": 4,
+  "reach": 3,
+  "risk": 5
+ },
+ "steps": [
+  "Draw a fence with three states: whole, breaking and broken.",
+  "Reuse an object row that Act 1 maps can already place, and give it OperateFn 60, InitFn 62, PreOperate 0 and Parm0 0.",
+  "Take a piece of fence out of each town map and put the object there.",
+  "Apply this patch to the 1.06b source and build D2Game.dll.",
+  "Break the fence by clicking it or with Telekinesis, then save and start a new game."
+ ],
+ "tables": [],
+ "code": "diff --git a/D2Game/OBJECTS/ObjMode.cpp b/D2Game/OBJECTS/ObjMode.cpp\nindex be97257..f5bd35f 100644\n--- a/D2Game/OBJECTS/ObjMode.cpp\n+++ b/D2Game/OBJECTS/ObjMode.cpp\n@@ -154,6 +154,7 @@ static PFNOBJECTOPERATE sgOperateFunctionTable[NUM_OPERATE_FUNCTIONS] =\n \tA3Q2OperateHeartChest,\n \tA3Q2OperateEyeChest,\n \tA3Q2OperateBrainChest,\n+\tObjectModeOperateFence,\n };\n \n struct SHRINECHART\n@@ -2031,6 +2032,24 @@ int __fastcall ObjectModeOperateBarrel(OBJOPERATE *pObjectParam)\n \treturn 0;\n }\n \n+/* Break the fence and remember it in the character's save: spare quest word 47, bit Parm0 (0-15) */\n+int __fastcall ObjectModeOperateFence(OBJOPERATE *pObjectParam)\n+{\n+\tUNIT *hObject = pObjectParam->hObject;\n+\tUNIT *hPlayer = pObjectParam->hPlayer;\n+\tMISSOBJECTSTXT *ptObjTxt = (MISSOBJECTSTXT *)ObjTblsGetObject(pObjectParam->dwClassId);\n+\n+\tif (hObject->dwMode)\n+\t\treturn 0;\n+\tUnitSetMode(hObject, 1);\n+\thObject->dwFlags0 &= ~2;\n+\tUnitClearCollision(hObject);\n+\tif (hPlayer && hPlayer->eType == UNIT_PLAYER)\n+\t\tQuestRecordSetBit(((PLRINFO *)UnitGetPlrInfo(hPlayer))->apQuestRecords[pObjectParam->ptGame->bDifficultyLevel], 47, ptObjTxt->Param[0]);\n+\tEventAdd(pObjectParam->ptGame, hObject, 1, pObjectParam->ptGame->nFrame + ((DWORD)ptObjTxt->FrameCnt[1] >> 8) + 1);\n+\treturn 0;\n+}\n+\n int __fastcall ObjectModeOperateExplodingBarrel(OBJOPERATE *pObjectParam)\n {\n \tMISSOBJECTSTXT *ptObjTxt;\ndiff --git a/D2Game/OBJECTS/ObjMode.h b/D2Game/OBJECTS/ObjMode.h\nindex 356f1cd..24a9115 100644\n--- a/D2Game/OBJECTS/ObjMode.h\n+++ b/D2Game/OBJECTS/ObjMode.h\n@@ -3,7 +3,7 @@\n \n #include \"../D2game.h\"\n \n-#define NUM_OPERATE_FUNCTIONS 60\n+#define NUM_OPERATE_FUNCTIONS 61\n \n typedef void(__fastcall *PFNOBJEVENT)(GAME *ptGame, UNIT *hObject);\n typedef int(__fastcall *PFNOBJECTOPERATE)(OBJOPERATE *pObjectParam);\n@@ -42,6 +42,7 @@ int __fastcall ObjectModeOperateBookshelf(OBJOPERATE *pObjectParam);\n int __fastcall ObjectModeOperateArmorStand(OBJOPERATE *pObjectParam);\n int __fastcall ObjectModeOperateWeaponRack(OBJOPERATE *pObjectParam);\n int __fastcall ObjectModeOperateBarrel(OBJOPERATE *pObjectParam);\n+int __fastcall ObjectModeOperateFence(OBJOPERATE *pObjectParam);\n int __fastcall ObjectModeOperateExplodingBarrel(OBJOPERATE *pObjectParam);\n int __fastcall ObjectModeOperateTorch(OBJOPERATE *pObjectParam);\n int __fastcall ObjectModeOperateBrazier(OBJOPERATE *pObjectParam);\ndiff --git a/D2Game/OBJECTS/Objects.cpp b/D2Game/OBJECTS/Objects.cpp\nindex 169905f..7bd6d82 100644\n--- a/D2Game/OBJECTS/Objects.cpp\n+++ b/D2Game/OBJECTS/Objects.cpp\n@@ -99,7 +99,8 @@ BOOL __fastcall ObjectThemeItems(GAME *ptGame, GAMEROOM *hRoom, GAMERECT *ptRect\n BOOL __fastcall ObjectThemeArmorStands(GAME *ptGame, GAMEROOM *hRoom, GAMERECT *ptRect);\n BOOL __fastcall ObjectThemeWeaponRacks(GAME *ptGame, GAMEROOM *hRoom, GAMERECT *ptRect);\n \n-#define NUM_INIT_FUNCTIONS\t62\n+void __fastcall ObjectInitFence(OBJINIT *ptInit);\n+#define NUM_INIT_FUNCTIONS\t63\n static PTOBJECTINIT sgInitTable[NUM_INIT_FUNCTIONS] =\n {\n \tNULL,\n@@ -164,6 +165,7 @@ static PTOBJECTINIT sgInitTable[NUM_INIT_FUNCTIONS] =\n \tObjectInitVileDogAfterglow,\n \tA3Q5InitCompellingOrb,\n \tA1Q4EventObjInit,\n+\tObjectInitFence,\n };\n \n static PTOBJECTADDTOGAME sgPopulateTable[10] =\n@@ -698,6 +700,19 @@ void __fastcall ObjectInitTargetLevel(OBJINIT *ptInit)\n \t\tOBJDATA(ptInit->hObject)->field_04 = 73;\n }\n \n+/* Town is rebuilt every game: start broken if a player here already broke it */\n+void __fastcall ObjectInitFence(OBJINIT *ptInit)\n+{\n+\tCLIENT *ptClient;\n+\n+\tfor (ptClient = ptInit->ptGame->ptClientList; ptClient; ptClient = ptClient->ptNextInGame)\n+\t\tif (ptClient->hPlayerUnit && StepTestGridBit(((PLRINFO *)UnitGetPlrInfo(ptClient->hPlayerUnit))->apQuestRecords[ptInit->ptGame->bDifficultyLevel], 47, ptInit->ptTypeData->Param[0]))\n+\t\t{\n+\t\t\tUnitSetMode(ptInit->hObject, 2);\n+\t\t\treturn;\n+\t\t}\n+}\n+\n void __fastcall ObjectInitOpened(OBJINIT *ptInit)\n {\n \tUnitSetMode(ptInit->hObject, 2);\n",
+ "status": "Code syntax checked. Art and maps not made, nothing tried in the game",
+ "note": "The patch uses a spare spot in the character’s quest data, so the save format stays the same. Parm0 numbers the fence, 0 to 15. Other skills need more code, because the game deletes missiles in town.",
+ "versions": {
+  "for": "1.06b",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The idea works in other versions, but the patch has to be written again for each one."
+ }
+}

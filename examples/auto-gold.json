@@ -1,0 +1,29 @@
+{
+ "id": "auto-gold",
+ "title": "Pick up gold by walking",
+ "effect": "Gold jumps into your purse when you walk or run past it.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 4,
+  "work": 3,
+  "effect": 3,
+  "reach": 4,
+  "risk": 3
+ },
+ "steps": [
+  "Take the 1.06b source (d2hausos, branch v1.06b).",
+  "Apply this patch to D2Game.",
+  "Build D2Game.dll and put it in a copy of your 1.06b game.",
+  "Kill something and walk over the gold."
+ ],
+ "tables": [],
+ "code": "diff --git a/D2Game/PLAYER/PlrModes.cpp b/D2Game/PLAYER/PlrModes.cpp\nindex e3f2dca..d547d90 100644\n--- a/D2Game/PLAYER/PlrModes.cpp\n+++ b/D2Game/PLAYER/PlrModes.cpp\n@@ -226,6 +226,24 @@ void __fastcall PlrModeStartMoveTo(GAME *ptGame, UNIT *hPlayer, int nMode, int n\n \tPlrModeStartMove(ptGame, hPlayer, nMode);\n }\n \n+/* Pick up one gold pile within 4 tiles, unless the purse is full */\n+static void __fastcall PlrModeAutoGold(GAME *ptGame, UNIT *hPlayer)\n+{\n+\tGAMEROOM *hRoom = (GAMEROOM *)UnitGetPathRoom(hPlayer);\n+\tUNIT *hUnit;\n+\tint nResult;\n+\n+\tif (!hRoom || (int)StatsUnitGetValue(hPlayer, 14) >= (int)UnitCalcGoldLimit(hPlayer))\n+\t\treturn;\n+\tfor (hUnit = hRoom->ptUnitFirst; hUnit; hUnit = hUnit->ptRoomNext)\n+\t\tif (hUnit->eType == 4 && hUnit->dwMode == 3 && ITEMSGetType(hUnit) == ITEMTYPE_GOLD\n+\t\t\t&& (int)UnitCalcEdgeDistance(hPlayer, hUnit) <= 4 && !UnitTestLineBlockedIgnoring(hPlayer, hUnit, 2052))\n+\t\t{\n+\t\t\tITEMSModePickupToInventory(ptGame, hPlayer, hUnit->dwId, &nResult);\n+\t\t\treturn;\n+\t\t}\n+}\n+\n int __fastcall PlrModeUpdateMove(GAME *ptGame, UNIT *hPlayer)\n {\n \tvoid *pInventory;\n@@ -277,6 +295,7 @@ int __fastcall PlrModeUpdateMove(GAME *ptGame, UNIT *hPlayer)\n \t\t}\n \t}\n \tnStep = SUnitStepAnim(ptGame, hPlayer);\n+\tPlrModeAutoGold(ptGame, hPlayer);\n \tdwTick = GetTickCount();\n \tptInfo = (PLRINFO *)UnitGetPlrInfo(hPlayer);\n \tif (dwTick > ptInfo->dwTrailTick + 25)\n",
+ "status": "Syntax checked, not built or tried in the game",
+ "note": "It stops when your purse is full. It only looks in the part of the map you stand in, and it also takes back gold you drop yourself.",
+ "versions": {
+  "for": "1.06b",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The idea works in other versions, but the patch has to be written again for each one."
+ }
+}

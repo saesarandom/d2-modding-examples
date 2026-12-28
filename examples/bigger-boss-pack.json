@@ -1,0 +1,55 @@
+{
+ "id": "bigger-boss-pack",
+ "title": "Give a boss a bigger pack",
+ "effect": "Rakanishu brings 16 helpers instead of 8 and hits much harder.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 3,
+  "reach": 1,
+  "risk": 2
+ },
+ "steps": [
+  "Change three cells in the Rakanishu row of SuperUniques.txt.",
+  "Meet him at the stones in the Stony Field."
+ ],
+ "tables": [
+  {
+   "file": "SuperUniques",
+   "key": "Superunique",
+   "row": "Rakanishu",
+   "set": [
+    [
+     "MinGrp",
+     "8",
+     "16"
+    ],
+    [
+     "MaxGrp",
+     "8",
+     "16"
+    ],
+    [
+     "Mod3",
+     "0",
+     "5"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "Mod3 takes an id from MonUMod.txt, and 5 is Extra Strong. The game adds one more helper on Nightmare and two on Hell.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.09d",
+   "1.10",
+   "1.11b",
+   "1.13c"
+  ],
+  "tested_in_game": [],
+  "note": "1.09d has the same cells with the same values, so it may work there too."
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "bound-item",
+ "title": "Lock an item in the inventory",
+ "effect": "Once the Horadric Cube is in your inventory, you can’t pick it up, drop it or stash it.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 4,
+  "work": 3,
+  "effect": 3,
+  "reach": 2,
+  "risk": 4
+ },
+ "steps": [
+  "Take the 1.06b source (d2hausos, branch v1.06b).",
+  "Apply this patch to D2Game.",
+  "Build D2Game.dll and put it in a copy of your 1.06b game.",
+  "Put the Cube in your inventory and try to move it."
+ ],
+ "tables": [],
+ "code": "diff --git a/D2Game/ITEMS/ItemMode.cpp b/D2Game/ITEMS/ItemMode.cpp\nindex 3fb834a..50701ce 100644\n--- a/D2Game/ITEMS/ItemMode.cpp\n+++ b/D2Game/ITEMS/ItemMode.cpp\n@@ -1081,6 +1081,13 @@ BOOL __fastcall ITEMSModePlaceCursorItem(GAME *ptGame, UNIT *hUnit, DWORD dwItem\n \tfail: return FALSE;\n }\n \n+/* The Horadric Cube (\"box \") stays in the inventory once it is there */\n+static BOOL __fastcall ITEMSModeIsBound(UNIT *hUnit, UNIT *hItem)\n+{\n+\treturn hUnit->eType == UNIT_PLAYER && !ITEMSDataGetPage(hItem)\n+\t\t&& ((ITEMSTXT *)ItemTblsGetItemStats(hItem->dwClassId))->code == 544763746;\n+}\n+\n BOOL __fastcall ITEMSModeTakeToCursor(GAME *ptGame, UNIT *hUnit, DWORD dwItemId, int *pnResult, int nSend, BOOL fFlag20, INVENTORY *hOtherInventory, BOOL fForce)\n {\n \tvoid *hInventory;\n@@ -1113,6 +1120,8 @@ BOOL __fastcall ITEMSModeTakeToCursor(GAME *ptGame, UNIT *hUnit, DWORD dwItemId,\n \t}\n \tif (hItem->eType != UNIT_ITEM)\n \t\treturn FALSE;\n+\tif (!fForce && ITEMSModeIsBound(hUnit, hItem))\n+\t\treturn FALSE;\n \tif (hUnit->eType == UNIT_PLAYER && !PlayerIsBusy(hUnit) && ITEMSDataGetPage(hItem))\n \t{\n \t\t*pnResult = 0;\n@@ -2163,6 +2172,8 @@ BOOL __fastcall ITEMSModeSwapGridItem(GAME *ptGame, UNIT *hUnit, DWORD dwItemId,\n \thGridItem = SUnitFind(ptGame, UNIT_ITEM, dwGridItemId);\n \tif (!hGridItem || hGridItem->eType != UNIT_ITEM)\n \t\treturn FALSE;\n+\tif (ITEMSModeIsBound(hUnit, hGridItem))\n+\t\treturn FALSE;\n \tbPage = ITEMSDataGetPage(hGridItem);\n \tif (bPage == 3)\n \t{\n",
+ "status": "Syntax checked, not built or tried in the game",
+ "note": "You can’t move it inside the inventory either, so choose its place well. The number 544763746 is the item code “box ”; swap it for any other item.",
+ "versions": {
+  "for": "1.06b",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The idea works in other versions, but the patch has to be written again for each one."
+ }
+}

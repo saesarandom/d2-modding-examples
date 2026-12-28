@@ -1,0 +1,45 @@
+{
+ "id": "new-projectile",
+ "title": "Give a monster a new attack",
+ "effect": "Quill Rats shoot exploding fireballs instead of spikes.",
+ "how": "Tables",
+ "scores": {
+  "skill": 2,
+  "work": 1,
+  "effect": 4,
+  "reach": 2,
+  "risk": 3
+ },
+ "steps": [
+  "Change one cell in the quillrat1 row of MonStats.txt.",
+  "Go to the Blood Moor and let one shoot at you."
+ ],
+ "tables": [
+  {
+   "file": "MonStats",
+   "key": "Id",
+   "row": "quillrat1",
+   "set": [
+    [
+     "MissA2",
+     "spike1",
+     "vampirefireball"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "Any name from the first column of Missiles.txt fits here. This one bursts and hurts everyone near you.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "Versions before 1.10 lay these tables out differently, so the steps change there."
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "id": "faster-aura",
+ "title": "Make an aura hit more often",
+ "effect": "Holy Fire burns nearby enemies five times as often.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 3,
+  "reach": 2,
+  "risk": 2
+ },
+ "steps": [
+  "Change one cell in the Holy Fire row of Skills.txt.",
+  "Put a point in Holy Fire on a Paladin (level 6) and stand near enemies."
+ ],
+ "tables": [
+  {
+   "file": "Skills",
+   "key": "skill",
+   "row": "Holy Fire",
+   "set": [
+    [
+     "perdelay",
+     "50",
+     "10"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "The number is in game frames, 25 a second. The engine never goes below 5.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c"
+  ],
+  "tested_in_game": [],
+  "note": "Versions before 1.10 lay these tables out differently, so the steps change there."
+ }
+}

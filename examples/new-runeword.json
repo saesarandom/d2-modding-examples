@@ -1,0 +1,119 @@
+{
+ "id": "new-runeword",
+ "title": "Finish an unused runeword",
+ "effect": "Ral and Ort in a sword, axe or mace with two sockets make Thunder, which casts Chain Lightning.",
+ "how": "Tables",
+ "scores": {
+  "skill": 2,
+  "work": 2,
+  "effect": 3,
+  "reach": 2,
+  "risk": 2
+ },
+ "steps": [
+  "Fill in the empty Runeword145 row of Runes.txt. The game’s makers left it unfinished.",
+  "Put Ral, then Ort, into a plain weapon with exactly two sockets."
+ ],
+ "tables": [
+  {
+   "file": "Runes",
+   "key": "Name",
+   "row": "Runeword145",
+   "set": [
+    [
+     "complete",
+     "",
+     "1"
+    ],
+    [
+     "itype1",
+     "",
+     "swor"
+    ],
+    [
+     "itype2",
+     "",
+     "axe"
+    ],
+    [
+     "itype3",
+     "",
+     "mace"
+    ],
+    [
+     "Rune1",
+     "",
+     "r08"
+    ],
+    [
+     "Rune2",
+     "",
+     "r09"
+    ],
+    [
+     "T1Code1",
+     "",
+     "dmg-ltng"
+    ],
+    [
+     "T1Min1",
+     "",
+     "1"
+    ],
+    [
+     "T1Max1",
+     "",
+     "60"
+    ],
+    [
+     "T1Code2",
+     "",
+     "swing2"
+    ],
+    [
+     "T1Min2",
+     "",
+     "30"
+    ],
+    [
+     "T1Max2",
+     "",
+     "30"
+    ],
+    [
+     "T1Code3",
+     "",
+     "hit-skill"
+    ],
+    [
+     "T1Param3",
+     "",
+     "Chain Lightning"
+    ],
+    [
+     "T1Min3",
+     "",
+     "10"
+    ],
+    [
+     "T1Max3",
+     "",
+     "5"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "No other runeword uses Ral and Ort alone. Diablo II: Resurrected still has the name Thunder. If your version shows no name, add Runeword145 to patchstring.tbl.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c"
+  ],
+  "tested_in_game": [],
+  "note": "1.09d has the same empty row. Whether it knows the same bonuses wasn’t checked."
+ }
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Diablo 2 modding examples</title>
+<meta name="claude:search" content="Twenty Diablo 2 modding examples, from an easy unique item drop to a town fence that stays broken. Each has a rating from 1 to 5, steps, exact table edits or a code patch. Search, filter and sort the list. Black gothic page with gold lettering.">
+<meta name="viewport" content="width=device-width">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;600&family=Grenze:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#e2dccf;--dim:#a79f91;--gold:#d0a95f;--hot:#a51a1a;--line:#2f2a25;--sel:#200a09}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:var(--ink);font:18px/1.5 Grenze,Georgia,serif;overflow-x:clip}
+main{max-width:1080px;margin:auto;padding:36px max(16px,3vw) 64px}
+h1,h2,h3,p,ol{margin:0}h1,h2,.rate b{font-family:"Grenze Gotisch",Grenze,serif;font-weight:600;color:var(--gold);line-height:1.05}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:28px}h3{font-size:18px;font-weight:600;color:var(--gold)}
+.lead{margin-top:8px;max-width:62ch;color:var(--dim)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 14px}
+input,select,button{font:inherit;font-size:17px;min-height:44px;background:#0b0b0b;color:var(--ink);border:1px solid var(--line);padding:0 12px;border-radius:0}
+input{flex:1 1 220px}button{cursor:pointer}button:hover{border-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+details.x{border-top:1px solid var(--line)}details.x[open]{background:linear-gradient(var(--sel),#000 260px)}
+summary{display:grid;grid-template-columns:148px minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 12px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary:hover h2{color:#f0cf8c}
+summary p{color:var(--dim)}.how{color:var(--dim);font-size:16px;text-align:right}
+.rate{display:flex;align-items:center;gap:12px}.rate b{font-size:38px;width:50px}
+.gems{display:flex;gap:5px}.gems i{width:12px;height:12px;transform:rotate(45deg);border:1px solid var(--gold);background:linear-gradient(135deg,var(--gold) var(--f),transparent var(--f))}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px;padding:6px 12px 30px}
+.body section{display:grid;gap:16px;align-content:start}ol{padding-left:22px}li+li{margin-top:4px}
+.status{color:var(--dim)}.status.ok{color:#e9c983}
+table{border-collapse:collapse;width:100%;font-size:17px}th{text-align:left;font-weight:400;color:var(--dim)}td,th{padding:5px 14px 5px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}td:last-child{color:#f0cf8c;font-weight:600}
+.m{display:grid;grid-template-columns:110px 1fr 18px;gap:10px;align-items:center;font-size:16px}.m div{height:7px;background:#1b1815}.m div i{display:block;height:100%;background:var(--hot)}
+pre{overflow:auto;max-height:380px;margin:0;padding:14px;background:#0b0b0b;border:1px solid var(--line);font:13px/1.5 ui-monospace,Consolas,monospace;tab-size:4}pre .a{color:#e9c983}pre .d{color:#e07a6c}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;border-top:1px solid var(--line);margin-top:0;padding-top:32px}.foot div{display:grid;gap:8px;align-content:start}
+@media(max-width:700px){summary{grid-template-columns:62px minmax(0,1fr);gap:10px;padding-inline:0}.gems,.how{display:none}h2{font-size:24px}.body{grid-template-columns:minmax(0,1fr);padding-inline:0}}
+</style></head><body><main>
+<h1>Diablo 2 modding examples</h1>
+<p class="lead">Easiest first. Open one for its steps and exact changes.</p>
+<div class="bar"><input id="q" type="search" placeholder="Search examples" aria-label="Search examples"><select id="how" aria-label="How it is done"><option value="">All methods</option></select><select id="sort" aria-label="Sort"><option value="1">Lowest rating first</option><option value="-1">Highest rating first</option></select></div>
+<div id="list"><p>Loading examples…</p></div>
+<div class="foot">
+<div><h2>Before a table edit</h2><ol><li>Work on a copy of your game folder.</li><li>Put the .txt tables in <code>data\global\excel</code>. If the folder already has some, edit those.</li><li>Keep the tabs between cells, for example with AFJ Sheet Editor or a spreadsheet.</li><li>Start the game with <code>-direct -txt</code>.</li></ol><p class="status">Most table edits work the same from 1.10 to 1.14. Code patches fit one version only. Each example lists its versions. Other mods may use different values.</p></div>
+<div><h2>How the rating works</h2><p id="rule"></p><div id="marks"></div></div>
+</div></main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let D,R;
+const mean=x=>R.benchmarks.reduce((a,b)=>a+x.scores[b[0]],0)/R.benchmarks.length;
+const rate=v=>{const h=Math.floor(v)+.5;return Math.abs(v-h)<=R.half+1e-9?h:Math.round(v)};
+const table=t=>`<div><h3>${esc(t.file)}.txt, ${t.new?'new row':'row '+esc(t.row)}</h3><table><tr><th>Column</th>${t.new?'':'<th>Old</th>'}<th>${t.new?'Value':'New'}</th></tr>${(t.new?[[t.key,'',t.row],...t.set]:t.set).map(([c,o,n])=>`<tr><td>${esc(c)}</td>${t.new?'':`<td>${o===''?'empty':esc(o)}</td>`}<td>${esc(n)}</td></tr>`).join('')}</table></div>`;
+const code=x=>x.code?`<div class="top"><h3>Patch</h3><button data-copy="${esc(x.id)}">Copy patch</button></div><pre tabindex="0">${x.code.split('\n').map(l=>/^\+(?!\+)/.test(l)?`<span class="a">${esc(l)}</span>`:/^-(?!-)/.test(l)?`<span class="d">${esc(l)}</span>`:esc(l)).join('\n')}</pre>`:'';
+const vers=v=>`<div><h3>Game versions</h3><p>Written for ${esc(v.for)}.</p>${v.values_match.length?`<p>Old values match in ${esc(v.values_match.join(', '))}.</p>`:''}<p>${v.tested_in_game.length?`Works in the game in ${esc(v.tested_in_game.join(', '))}.`:'Not tried in the game in any version yet.'}</p><p class="status">${esc(v.note)}</p></div>`;
+const item=(x,open)=>{const r=rate(mean(x));return `<details class="x" id="${esc(x.id)}"${open?' open':''}><summary><span class="rate" aria-label="Rated ${r} of 5"><b>${r}</b><span class="gems">${[0,1,2,3,4].map(i=>`<i style="--f:${Math.max(0,Math.min(1,r-i))*100}%"></i>`).join('')}</span></span><span><h2>${esc(x.title)}</h2><p>${esc(x.effect)}</p></span><span class="how">${esc(x.how)}<br>${esc(x.versions.for)}</span></summary>
+<div class="body"><section><ol>${x.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${x.tables.map(table).join('')}${code(x)}</section><section><p class="status${/^Works/.test(x.status)?' ok':''}">${esc(x.status)}</p><div>${R.benchmarks.map(([k,n])=>`<div class="m"><span>${esc(n)}</span><div><i style="width:${x.scores[k]*20}%"></i></div><span>${x.scores[k]}</span></div>`).join('')}</div><p>${esc(x.note)}</p>${vers(x.versions)}</section></div></details>`};
+const draw=()=>{const q=$('q').value.toLowerCase(),h=$('how').value,d=+$('sort').value,id=location.hash.slice(1);
+const L=D.filter(x=>(!h||x.how===h)&&(x.title+x.effect+x.how+x.tables.map(t=>t.file)+x.versions.for+x.versions.values_match).toLowerCase().includes(q)).sort((a,b)=>d*(mean(a)-mean(b)));
+$('list').innerHTML=L.map((x,i)=>item(x,id?x.id===id:!i)).join('')||'<p>No example matches.</p>'};
+const start=j=>{D=j.examples;R=j.rules;
+$('how').insertAdjacentHTML('beforeend',[...new Set(D.map(x=>x.how))].map(h=>`<option>${esc(h)}</option>`).join(''));
+$('rule').textContent=`Each example gets 1 to 5 on ${R.benchmarks.length} benchmarks, and the rating is their average. An average within ${R.half} of a half becomes that half, so 1.64 is 1.5. Anything else goes to the nearest whole number.`;
+$('marks').innerHTML=R.benchmarks.map(b=>`<p><strong>${esc(b[1])}:</strong> ${esc(b[2])}.</p>`).join('');draw()};
+for(const i of['q','how','sort'])$(i).addEventListener('input',draw);
+addEventListener('hashchange',draw);
+$('list').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(D.find(x=>x.id===b.dataset.copy).code);b.textContent='Copied'}catch{b.textContent='Select the text to copy'}});
+fetch('examples.json').then(r=>r.json()).then(start).catch(()=>{$('list').innerHTML='<p>The examples could not be loaded. Reload the page.</p>'});
+}
+</script></body></html>

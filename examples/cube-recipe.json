@@ -1,0 +1,70 @@
+{
+ "id": "cube-recipe",
+ "title": "Add a Horadric Cube recipe",
+ "effect": "Six Minor Healing Potions turn into The Stone of Jordan.",
+ "how": "Tables",
+ "scores": {
+  "skill": 2,
+  "work": 2,
+  "effect": 3,
+  "reach": 2,
+  "risk": 1
+ },
+ "steps": [
+  "Add one row at the end of CubeMain.txt.",
+  "Put the six potions in the cube and press Transmute."
+ ],
+ "tables": [
+  {
+   "file": "CubeMain",
+   "key": "description",
+   "row": "6 minor healing potions -> Stone of Jordan",
+   "new": true,
+   "set": [
+    [
+     "enabled",
+     "",
+     "1"
+    ],
+    [
+     "version",
+     "",
+     "0"
+    ],
+    [
+     "numinputs",
+     "",
+     "6"
+    ],
+    [
+     "input 1",
+     "",
+     "\"hp1,qty=6\""
+    ],
+    [
+     "output",
+     "",
+     "The Stone of Jordan"
+    ],
+    [
+     "*eol",
+     "",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "Keep the quote marks around the input. The game reads the comma as part of the recipe.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c"
+  ],
+  "tested_in_game": [],
+  "note": "1.09d has the same kind of table. Whether this recipe works there wasn’t checked."
+ }
+}

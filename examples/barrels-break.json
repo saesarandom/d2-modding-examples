@@ -1,0 +1,29 @@
+{
+ "id": "barrels-break",
+ "title": "Let a skill break barrels",
+ "effect": "A Sorceress’s Fire Ball smashes the barrels it bursts next to. Exploding ones blow up.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 4,
+  "work": 3,
+  "effect": 3,
+  "reach": 3,
+  "risk": 4
+ },
+ "steps": [
+  "Take the 1.06b source (d2hausos, branch v1.06b).",
+  "Apply this patch to D2Game.",
+  "Build D2Game.dll and put it in a copy of your 1.06b game.",
+  "Throw a Fire Ball at a wall or monster beside some barrels."
+ ],
+ "tables": [],
+ "code": "diff --git a/D2Game/MISSILES/MissMode.cpp b/D2Game/MISSILES/MissMode.cpp\nindex 1ce6a31..a53670b 100644\n--- a/D2Game/MISSILES/MissMode.cpp\n+++ b/D2Game/MISSILES/MissMode.cpp\n@@ -543,6 +543,23 @@ void __fastcall MissModeDamageIceArrow(GAME *ptGame, UNIT *hMissile, UNIT *hTarg\n \tptDamage->nColdLength = 0;\n }\n \n+/* 7 = barrel, 11 = exploding barrel */\n+static void __fastcall MissModeBreakBarrels(GAME *ptGame, UNIT *hMissile, int nRange)\n+{\n+\tUNIT *hOwner = SUnitGetOwner(ptGame, hMissile);\n+\tGAMEROOM *hRoom = (GAMEROOM *)UnitGetPathRoom(hMissile);\n+\tGAMECOORD tCoord;\n+\tUNIT *hUnit;\n+\n+\tif (!hOwner || hOwner->eType != UNIT_PLAYER || !hRoom)\n+\t\treturn;\n+\tUnitGetPosition(hMissile, &tCoord);\n+\tfor (hUnit = hRoom->ptUnitFirst; hUnit; hUnit = hUnit->ptRoomNext)\n+\t\tif (hUnit->eType == UNIT_OBJECT && (hUnit->dwClassId == 7 || hUnit->dwClassId == 11)\n+\t\t\t&& !hUnit->dwMode && UnitUtilIsWithinRange(hUnit, &tCoord, nRange))\n+\t\t\tObjectModeOperate(ptGame, hOwner, UNIT_OBJECT, hUnit->dwId);\n+}\n+\n int __fastcall MissModeHitFireBall(GAME *ptGame, UNIT *hMissile, UNIT *hTarget)\n {\n \tMISSILESTXT *ptTxt;\n@@ -556,6 +573,7 @@ int __fastcall MissModeHitFireBall(GAME *ptGame, UNIT *hMissile, UNIT *hTarget)\n \tnX = (int)UnitGetX(hMissile);\n \tnY = (int)UnitGetY(hMissile);\n \tnParam = ptTxt->Param1;\n+\tMissModeBreakBarrels(ptGame, hMissile, nParam);\n \tmemset(&tDamage, 0, sizeof(tDamage));\n \ttDamage.nFireDamage = MissModeRollStat(hMissile, 48, 49);\n \tSUnitDmgSplash(ptGame, hMissile, nX, nY, nParam, &tDamage, FALSE, FALSE, NULL, 0);\n",
+ "status": "Syntax checked, not built or tried in the game",
+ "note": "Fire Ball flies past barrels, so it has to burst nearby. Telekinesis already breaks barrels without any change.",
+ "versions": {
+  "for": "1.06b",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The idea works in other versions, but the patch has to be written again for each one."
+ }
+}

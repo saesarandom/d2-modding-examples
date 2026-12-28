@@ -1,0 +1,45 @@
+{
+ "id": "longer-shrine",
+ "title": "Make a shrine last longer",
+ "effect": "The Skill Shrine works for 10 minutes instead of a minute and a half.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 2,
+  "reach": 2,
+  "risk": 1
+ },
+ "steps": [
+  "Change one cell in the Skill Boost row of Shrines.txt.",
+  "Click a Skill Shrine and wait."
+ ],
+ "tables": [
+  {
+   "file": "Shrines",
+   "key": "Shrine name",
+   "row": "Skill Boost",
+   "set": [
+    [
+     "Duration in frames",
+     "2400",
+     "15000"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "The number is in game frames, 25 a second. The +2 to skills itself is in the game’s code, not in this table.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.09d",
+   "1.10",
+   "1.11b",
+   "1.13c"
+  ],
+  "tested_in_game": [],
+  "note": "1.09d has the same cells with the same values, so it may work there too."
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "id": "monster-stats",
+ "title": "Change a monster’s stats",
+ "effect": "The slow zombies outside town become fast and hard to kill.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 2,
+  "reach": 2,
+  "risk": 1
+ },
+ "steps": [
+  "Change four cells in the zombie1 row of MonStats.txt.",
+  "Walk out of town and meet one."
+ ],
+ "tables": [
+  {
+   "file": "MonStats",
+   "key": "Id",
+   "row": "zombie1",
+   "set": [
+    [
+     "Velocity",
+     "1",
+     "6"
+    ],
+    [
+     "Run",
+     "3",
+     "9"
+    ],
+    [
+     "minHP",
+     "101",
+     "300"
+    ],
+    [
+     "maxHP",
+     "181",
+     "500"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "minHP and maxHP are percentages of the normal life for the monster’s level, not life points.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "Versions before 1.10 lay these tables out differently, so the steps change there."
+ }
+}

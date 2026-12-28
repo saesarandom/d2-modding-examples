@@ -1,0 +1,31 @@
+{
+ "id": "monster-from-picture",
+ "title": "Create a new monster from a picture",
+ "effect": "One picture becomes a walking monster with its own art.",
+ "how": "AI 3D and Blender",
+ "scores": {
+  "skill": 4,
+  "work": 5,
+  "effect": 5,
+  "reach": 2,
+  "risk": 3
+ },
+ "steps": [
+  "Pick a picture with a plain background, all limbs visible and empty hands.",
+  "Turn it into a 3D model with TRELLIS.2 in ComfyUI.",
+  "Give it a skeleton and moves in Blender, then render 8 directions.",
+  "Turn the renders into game files with the Beastarium kit and add its table rows."
+ ],
+ "tables": [],
+ "code": "",
+ "status": "Works in the 1.14b game",
+ "note": "The Guard, Wraith and Sharkwolf were made this way. They stand and walk, but have no attack, hit or death moves yet.",
+ "versions": {
+  "for": "1.14b",
+  "values_match": [],
+  "tested_in_game": [
+   "1.14b"
+  ],
+  "note": "Should also work from 1.10 on, because those versions have the same monster tables. Not tried there."
+ }
+}

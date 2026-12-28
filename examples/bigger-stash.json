@@ -1,0 +1,77 @@
+{
+ "id": "bigger-stash",
+ "title": "Make the stash bigger",
+ "effect": "The expansion stash grows from 6 to 10 columns, which is 80 squares instead of 48.",
+ "how": "Tables and art",
+ "scores": {
+  "skill": 3,
+  "work": 3,
+  "effect": 4,
+  "reach": 4,
+  "risk": 4
+ },
+ "steps": [
+  "Change three cells in each of two rows of Inventory.txt. One row is for 640x480, the other for 800x600.",
+  "Redraw the stash panel picture (TradeStash.DC6) with 10 columns.",
+  "Open the stash with a copy of your character."
+ ],
+ "tables": [
+  {
+   "file": "Inventory",
+   "key": "class",
+   "row": "Big Bank Page 1",
+   "set": [
+    [
+     "gridX",
+     "6",
+     "10"
+    ],
+    [
+     "gridLeft",
+     "74",
+     "15"
+    ],
+    [
+     "gridRight",
+     "244",
+     "305"
+    ]
+   ]
+  },
+  {
+   "file": "Inventory",
+   "key": "class",
+   "row": "Big Bank Page2",
+   "set": [
+    [
+     "gridX",
+     "6",
+     "10"
+    ],
+    [
+     "gridLeft",
+     "154",
+     "95"
+    ],
+    [
+     "gridRight",
+     "324",
+     "385"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "Keep a copy of your save. If you go back to the small stash, a character with items in the new columns may not load.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c"
+  ],
+  "tested_in_game": [],
+  "note": "The 1.09d version of this table wasn’t available to compare."
+ }
+}

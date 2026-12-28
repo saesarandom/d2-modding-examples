@@ -1,0 +1,59 @@
+{
+ "id": "borrowed-skill",
+ "title": "Put another class’s skill on an item",
+ "effect": "Anyone who wears Biggin’s Bonnet, a unique cap, can teleport.",
+ "how": "Tables",
+ "scores": {
+  "skill": 2,
+  "work": 1,
+  "effect": 4,
+  "reach": 2,
+  "risk": 1
+ },
+ "steps": [
+  "Fill three cells in the War Bonnet row of UniqueItems.txt.",
+  "Find a new Biggin’s Bonnet, put it on and pick Teleport as your skill."
+ ],
+ "tables": [
+  {
+   "file": "UniqueItems",
+   "key": "index",
+   "row": "War Bonnet",
+   "set": [
+    [
+     "prop6",
+     "",
+     "oskill"
+    ],
+    [
+     "par6",
+     "",
+     "Teleport"
+    ],
+    [
+     "min6",
+     "",
+     "1"
+    ],
+    [
+     "max6",
+     "",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "The game raises the level you need: 18 for a Sorceress and 24 for everyone else. The table calls the cap War Bonnet. Ones you already have may change too, so test with a new one.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c"
+  ],
+  "tested_in_game": [],
+  "note": "Versions before 1.10 lay these tables out differently, so the steps change there."
+ }
+}

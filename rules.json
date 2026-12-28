@@ -1,0 +1,36 @@
+{
+ "half": 0.15,
+ "benchmarks": [
+  [
+   "skill",
+   "Skill needed",
+   "1 is editing a cell, 5 is engine code plus art"
+  ],
+  [
+   "work",
+   "Work",
+   "1 is one or two edits, 5 is many files and tools"
+  ],
+  [
+   "effect",
+   "Effect",
+   "1 is barely visible, 5 is something new in the game"
+  ],
+  [
+   "reach",
+   "Reach",
+   "1 is one monster or item, 5 is the whole game"
+  ],
+  [
+   "risk",
+   "Risk",
+   "1 is safe, 5 can crash the game or harm a save"
+  ]
+ ],
+ "version_fields": {
+  "for": "Versions the exact steps are written for",
+  "values_match": "Versions whose tables were compared and have the same old values",
+  "tested_in_game": "Versions it was tried in and worked",
+  "note": "What changes in other versions"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "id": "faster-run",
+ "title": "Make a character run faster",
+ "effect": "The Paladin runs about one and a half times as fast.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 2,
+  "reach": 1,
+  "risk": 1
+ },
+ "steps": [
+  "Change one cell in the Paladin row of CharStats.txt.",
+  "Start the game and run."
+ ],
+ "tables": [
+  {
+   "file": "CharStats",
+   "key": "class",
+   "row": "Paladin",
+   "set": [
+    [
+     "RunVelocity",
+     "9",
+     "14"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "Each class has its own row. Boots and skills still add their bonus on top.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.09d",
+   "1.10",
+   "1.11b",
+   "1.13c"
+  ],
+  "tested_in_game": [],
+  "note": "1.09d has the same cells with the same values, so it may work there too."
+ }
+}

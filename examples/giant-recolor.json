@@ -1,0 +1,31 @@
+{
+ "id": "giant-recolor",
+ "title": "Make a giant, recolored monster",
+ "effect": "A Quill Rat becomes huge and gets a new color.",
+ "how": "Beastarium",
+ "scores": {
+  "skill": 2,
+  "work": 3,
+  "effect": 4,
+  "reach": 2,
+  "risk": 3
+ },
+ "steps": [
+  "Open the Quill Rat in Beastarium.",
+  "Pick a dye, raise the size and, if you like, turn on Smooth.",
+  "Press Export to game and unpack the ZIP into a copy of your game folder.",
+  "Start the game with “Start with Beastarium.bat”."
+ ],
+ "tables": [],
+ "code": "",
+ "status": "Works in the 1.14b game",
+ "note": "The export replaces the monster tables in that folder, so do your own table edits after it.",
+ "versions": {
+  "for": "1.14b",
+  "values_match": [],
+  "tested_in_game": [
+   "1.14b"
+  ],
+  "note": "Should also work from 1.10 on, because those versions have the same monster tables. Not tried there."
+ }
+}
