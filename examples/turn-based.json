@@ -48,7 +48,7 @@
   ],
   [
    "When a turn ends",
-   "Your action is over when the hero stood still for 4 frames, or after 3 seconds. The enemies then get the same time, at least one second. A fast attack therefore costs you less than a slow one, and attack speed still matters."
+   "Your action is over when the hero stood still for 4 frames, or after 3 seconds. The enemies then get the same time, at least one second. So a long walk costs you more than a quick hit. To make attack speed matter too, lower MIN_ENEMY."
   ],
   [
    "Step 5, show it",
