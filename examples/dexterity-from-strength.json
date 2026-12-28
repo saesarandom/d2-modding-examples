@@ -1,0 +1,102 @@
+{
+ "id": "dexterity-from-strength",
+ "title": "Dexterity based on Strength",
+ "effect": "A new item bonus gives you Dexterity equal to 25% of your Strength. Greyform gets it instead of +10 to Dexterity.",
+ "how": "Tables",
+ "scores": {
+  "skill": 3,
+  "work": 2,
+  "effect": 3,
+  "reach": 3,
+  "risk": 2
+ },
+ "steps": [
+  "Copy the item_dexterity_perlevel row to the end of ItemStatCost.txt and change the copy as below.",
+  "Copy the dex/lvl row to the end of Properties.txt and change the copy. This gives the bonus the short name dex/str.",
+  "Give dex/str to Greyform in UniqueItems.txt.",
+  "Start the game with -direct -txt and wear Greyform. With 100 Strength you get 25 Dexterity, and it grows with every point of Strength."
+ ],
+ "tables": [
+  {
+   "file": "ItemStatCost",
+   "key": "Stat",
+   "row": "item_dexterity_perstrength",
+   "new": true,
+   "copy": "item_dexterity_perlevel",
+   "set": [
+    [
+     "ID",
+     "221",
+     "359"
+    ],
+    [
+     "op base",
+     "level",
+     "strength"
+    ],
+    [
+     "descfunc",
+     "6",
+     "1"
+    ],
+    [
+     "descstr2",
+     "increaseswithplaylevelX",
+     ""
+    ]
+   ]
+  },
+  {
+   "file": "Properties",
+   "key": "code",
+   "row": "dex/str",
+   "new": true,
+   "copy": "dex/lvl",
+   "set": [
+    [
+     "stat1",
+     "item_dexterity_perlevel",
+     "item_dexterity_perstrength"
+    ]
+   ]
+  },
+  {
+   "file": "UniqueItems",
+   "key": "index",
+   "row": "Greyform",
+   "set": [
+    [
+     "prop4",
+     "dex",
+     "dex/str"
+    ],
+    [
+     "par4",
+     "",
+     "2"
+    ],
+    [
+     "min4",
+     "10",
+     ""
+    ],
+    [
+     "max4",
+     "10",
+     ""
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "par4 counts in eighths: 2 is 25%, 4 is 50%, 8 is 100%. Strength from other items counts too. The item shows the finished number, for example “+25 to Dexterity”. Swap the stats in op base and op stat1 for other pairs, like Vitality from Energy, but don't make two stats feed each other. ID must be the next free number, so use another one if you also made one of the other new bonuses. Characters who own such an item won't load right in the normal game.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "The way the game adds the bonus was read in the 1.14d source."
+ }
+}
