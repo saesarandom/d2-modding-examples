@@ -1,0 +1,42 @@
+{
+ "id": "slinger-javelins",
+ "title": "Slinger javelins hit your helpers",
+ "effect": "Javelins from the strongest slingers in Act 5 fly straight through your mercenary and pets. Now they hit whoever stands in the way.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 2,
+  "reach": 1,
+  "risk": 1
+ },
+ "steps": [
+  "Change one cell in Missiles.txt: the pantherjav5 row gets the same CollideType as the four weaker javelins.",
+  "Start the game with -direct -txt and stand behind your mercenary in the Bloody Foothills on Hell."
+ ],
+ "tables": [
+  {
+   "file": "Missiles",
+   "key": "Missile",
+   "row": "pantherjav5",
+   "set": [
+    [
+     "CollideType",
+     "1",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "1 means the missile looks only for players, 2 only for monsters and 3 for both. slinger7, slinger8 and slinger9 throw this javelin.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "The meaning of CollideType was read in the 1.10 source."
+ }
+}

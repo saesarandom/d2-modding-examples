@@ -1,0 +1,42 @@
+{
+ "id": "lasting-poison-cloud",
+ "title": "Poison Explosion that spreads wide",
+ "effect": "The clouds from Poison Explosion live two and a half times longer, so they drift much further and stay as a trap.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 3,
+  "reach": 1,
+  "risk": 1
+ },
+ "steps": [
+  "Raise Range of poisonexplosioncloud in Missiles.txt.",
+  "Start the game with -direct -txt and use Poison Explosion on a corpse."
+ ],
+ "tables": [
+  {
+   "file": "Missiles",
+   "key": "Missile",
+   "row": "poisonexplosioncloud",
+   "set": [
+    [
+     "Range",
+     "60",
+     "150"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "Range is the life of the cloud in frames, 25 for a second. Param1 is how fast it drifts. For clouds that stay in one place longer, set Param1 to 1 as well.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "The cloud ring was read in the 1.10 source."
+ }
+}

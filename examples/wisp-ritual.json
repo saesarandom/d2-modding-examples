@@ -1,0 +1,29 @@
+{
+ "id": "wisp-ritual",
+ "title": "The hidden ritual of the wisps",
+ "effect": "Four wisps near you sometimes fly in secret patterns around you. After every pattern each wisp gives you Magic Find: +50% on Normal, +100% on Nightmare, +150% on Hell. The patch makes it start about 20 to 30 times as often.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 4,
+  "work": 2,
+  "effect": 4,
+  "reach": 2,
+  "risk": 2
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as wisp-ritual.patch in that folder and run: git apply wisp-ritual.patch",
+  "Build it as docs/building.md says and put build/d2.exe next to Game.exe in a copy of your 1.14 game.",
+  "Run d2.exe -w, find exactly four living wisps close together, stay near them and don't kill any. There are seven patterns, about half a minute each. Watch your Magic Find grow."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Game/Monster/Ai/AI.cpp b/Source/D2Game/Monster/Ai/AI.cpp\nindex 813668b..be5a9b8 100644\n--- a/Source/D2Game/Monster/Ai/AI.cpp\n+++ b/Source/D2Game/Monster/Ai/AI.cpp\n@@ -2242,7 +2242,7 @@ void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStr\n     int anCirclePos[5][2] = { { -5, -5 }, { 3, -5 }, { 6, 3 }, { 3, 6 }, { -5, 3 } };\n     int anCircleStrike[5][2] = { { 6, 3 }, { 3, 6 }, { -5, 3 }, { -5, -5 }, { 3, -5 } };\n \n-    if (pTarget && pGame->dwGameFrame > pAiGeneral->nArgs[2] && GetDistanceBetween(pUnit, pTarget) < 1024 && pAiGeneral->nArgs[0] < 4 && (int32_t)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 1000) <= pGame->bDifficultyLevel + 2) {\n+    if (pTarget && pGame->dwGameFrame > pAiGeneral->nArgs[2] && GetDistanceBetween(pUnit, pTarget) < 1024 && pAiGeneral->nArgs[0] < 4 && (int32_t)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 1000) < 100) {\n       pAiGeneral->nArgs[0] = 4;\n     }\n \n",
+ "status": "Built from the source, not tried in the game",
+ "note": "The ritual is in the original game, with a chance of 0.3% to 0.5% each time a wisp thinks. Now it is 10%. It needs exactly four of the same kind, and five start another dance without a reward. The bonuses add up and last about 19 hours of play in that game.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8. The ritual is the same in the 1.10 source."
+ }
+}

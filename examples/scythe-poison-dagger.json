@@ -1,0 +1,130 @@
+{
+ "id": "scythe-poison-dagger",
+ "title": "Poison Dagger with a scythe",
+ "effect": "A Necromancer can use Poison Dagger with scythes, and all of them are still polearms for everything else.",
+ "how": "Tables",
+ "scores": {
+  "skill": 2,
+  "work": 3,
+  "effect": 3,
+  "reach": 2,
+  "risk": 2
+ },
+ "steps": [
+  "Copy the Polearm row to the end of ItemTypes.txt and name the copy Scythe, with the code scyt.",
+  "Put scyt in type2 of the six scythes in Weapons.txt.",
+  "Put scyt in itypea2 of Poison Dagger in Skills.txt.",
+  "Start the game with -direct -txt, equip a Scythe on a Necromancer and use Poison Dagger."
+ ],
+ "tables": [
+  {
+   "file": "ItemTypes",
+   "key": "ItemType",
+   "row": "Scythe",
+   "new": true,
+   "copy": "Polearm",
+   "set": [
+    [
+     "Code",
+     "pole",
+     "scyt"
+    ]
+   ]
+  },
+  {
+   "file": "Weapons",
+   "key": "code",
+   "row": "scy",
+   "set": [
+    [
+     "type2",
+     "",
+     "scyt"
+    ]
+   ]
+  },
+  {
+   "file": "Weapons",
+   "key": "code",
+   "row": "wsc",
+   "set": [
+    [
+     "type2",
+     "",
+     "scyt"
+    ]
+   ]
+  },
+  {
+   "file": "Weapons",
+   "key": "code",
+   "row": "9s8",
+   "set": [
+    [
+     "type2",
+     "",
+     "scyt"
+    ]
+   ]
+  },
+  {
+   "file": "Weapons",
+   "key": "code",
+   "row": "9wc",
+   "set": [
+    [
+     "type2",
+     "",
+     "scyt"
+    ]
+   ]
+  },
+  {
+   "file": "Weapons",
+   "key": "code",
+   "row": "7s8",
+   "set": [
+    [
+     "type2",
+     "",
+     "scyt"
+    ]
+   ]
+  },
+  {
+   "file": "Weapons",
+   "key": "code",
+   "row": "7wc",
+   "set": [
+    [
+     "type2",
+     "",
+     "scyt"
+    ]
+   ]
+  },
+  {
+   "file": "Skills",
+   "key": "skill",
+   "row": "Poison Dagger",
+   "set": [
+    [
+     "itypea2",
+     "",
+     "scyt"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "An item can have two types, and a skill needs only one of them. The same trick opens any skill for a hand-picked group of weapons. The codes in the rows are Scythe, War Scythe, Battle Scythe, Grim Scythe, Thresher and Giant Thresher.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "Before 1.10 the tables have other columns."
+ }
+}

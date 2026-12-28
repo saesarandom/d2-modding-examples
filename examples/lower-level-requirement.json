@@ -1,0 +1,65 @@
+{
+ "id": "lower-level-requirement",
+ "title": "Wear a unique 20 levels sooner",
+ "effect": "The Harlequin Crest needs level 42 instead of 62, and the bonus that does it can go on any item.",
+ "how": "Tables",
+ "scores": {
+  "skill": 2,
+  "work": 1,
+  "effect": 3,
+  "reach": 1,
+  "risk": 4
+ },
+ "steps": [
+  "Set Save Add for item_levelreq in ItemStatCost.txt, so the game can save a number below zero.",
+  "Give levelreq with -20 to the Harlequin Crest in UniqueItems.txt.",
+  "Start the game with -direct -txt and look at the required level of a newly dropped one."
+ ],
+ "tables": [
+  {
+   "file": "ItemStatCost",
+   "key": "Stat",
+   "row": "item_levelreq",
+   "set": [
+    [
+     "Save Add",
+     "",
+     "32"
+    ]
+   ]
+  },
+  {
+   "file": "UniqueItems",
+   "key": "index",
+   "row": "Harlequin Crest",
+   "set": [
+    [
+     "prop10",
+     "",
+     "levelreq"
+    ],
+    [
+     "min10",
+     "",
+     "-20"
+    ],
+    [
+     "max10",
+     "",
+     "-20"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "The lowest number is -32. The bonus is added after everything else, so it also lowers what sockets and skills ask for. Keep a backup of your characters: an item made with this row reads wrong in the normal game.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "How the game adds up the required level was read in the 1.10 source."
+ }
+}

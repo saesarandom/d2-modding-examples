@@ -1,0 +1,90 @@
+{
+ "id": "bone-wall-decoy",
+ "title": "Bone Wall as a decoy",
+ "effect": "Monsters treat a Bone Wall or Bone Prison as a real target, so they attack it even when you stand further back in plain sight.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 2,
+  "effect": 4,
+  "reach": 2,
+  "risk": 1
+ },
+ "steps": [
+  "Raise threat for the bone wall rows in MonStats.txt.",
+  "Start the game with -direct -txt and cast Bone Wall between you and a pack."
+ ],
+ "tables": [
+  {
+   "file": "MonStats",
+   "key": "Id",
+   "row": "boneprison1",
+   "set": [
+    [
+     "threat",
+     "1",
+     "10"
+    ]
+   ]
+  },
+  {
+   "file": "MonStats",
+   "key": "Id",
+   "row": "boneprison2",
+   "set": [
+    [
+     "threat",
+     "1",
+     "10"
+    ]
+   ]
+  },
+  {
+   "file": "MonStats",
+   "key": "Id",
+   "row": "boneprison3",
+   "set": [
+    [
+     "threat",
+     "1",
+     "10"
+    ]
+   ]
+  },
+  {
+   "file": "MonStats",
+   "key": "Id",
+   "row": "boneprison4",
+   "set": [
+    [
+     "threat",
+     "1",
+     "10"
+    ]
+   ]
+  },
+  {
+   "file": "MonStats",
+   "key": "Id",
+   "row": "bonewall",
+   "set": [
+    [
+     "threat",
+     "1",
+     "10"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "With threat 0 or 1 a monster picks the wall only when there is no better target, or when the wall is right next to it. From 2 up, the nearest target wins. 10 is what most monsters have.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "How monsters pick a target was read in the 1.10 source."
+ }
+}
