@@ -1,0 +1,87 @@
+{
+ "id": "magic-thorns",
+ "title": "Attacker takes magic damage",
+ "effect": "Monsters that hit you in melee take magic damage. Stoutnail gets it instead of its normal damage.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 4,
+  "work": 3,
+  "effect": 3,
+  "reach": 3,
+  "risk": 3
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as magic-thorns.patch in that folder and run: git apply magic-thorns.patch",
+  "Build it as docs/building.md says and put build/d2.exe next to Game.exe in a copy of your 1.14 game.",
+  "Copy the item_attackertakeslightdamage row to the end of ItemStatCost.txt and the light-thorns row to the end of Properties.txt. Change the copies as below.",
+  "Give magic-thorns to Stoutnail in UniqueItems.txt.",
+  "Start the game with d2.exe -w -direct -txt, wear Stoutnail and let a monster hit you."
+ ],
+ "tables": [
+  {
+   "file": "ItemStatCost",
+   "key": "Stat",
+   "row": "item_attackertakesmagicdamage",
+   "new": true,
+   "copy": "item_attackertakeslightdamage",
+   "set": [
+    [
+     "ID",
+     "128",
+     "359"
+    ],
+    [
+     "itemeventfunc1",
+     "10",
+     "32"
+    ],
+    [
+     "descstrpos",
+     "ModStr3j",
+     "ModStr1v"
+    ],
+    [
+     "descstrneg",
+     "ModStr3j",
+     "ModStr1v"
+    ]
+   ]
+  },
+  {
+   "file": "Properties",
+   "key": "code",
+   "row": "magic-thorns",
+   "new": true,
+   "copy": "light-thorns",
+   "set": [
+    [
+     "stat1",
+     "item_attackertakeslightdamage",
+     "item_attackertakesmagicdamage"
+    ]
+   ]
+  },
+  {
+   "file": "UniqueItems",
+   "key": "index",
+   "row": "Stoutnail",
+   "set": [
+    [
+     "prop1",
+     "thorns",
+     "magic-thorns"
+    ]
+   ]
+  }
+ ],
+ "code": "diff --git a/Source/D2Game/Skills/SkillItem.cpp b/Source/D2Game/Skills/SkillItem.cpp\nindex 2b2f9f5..1019590 100644\n--- a/Source/D2Game/Skills/SkillItem.cpp\n+++ b/Source/D2Game/Skills/SkillItem.cpp\n@@ -1575,6 +1575,29 @@ BOOL __fastcall ItemEventLightningDamageOnAttacked(::SGAMEDATA * pGame, uint32_t\n     return 1;\n }\n \n+BOOL __fastcall ItemEventMagicDamageOnAttacked(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::UNIT * pUnit, ::UNIT * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {\n+    D2DamageStrc sDamage;\n+    if (!pUnit || !pTarget) {\n+      return 0;\n+    }\n+    if (!FlagBit_D2UnitStrc_eUnitFlags_2(pTarget)) {\n+      return 0;\n+    }\n+\n+    int32_t nMinDmg = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, eSkill >> 0x10, eSkill);\n+    if (nMinDmg <= 0) {\n+      return 0;\n+    }\n+\n+    memset(&sDamage, 0, sizeof(sDamage));\n+    sDamage.wResultFlags |= 0x4021;\n+    sDamage.dwMagDamage = nMinDmg << 8;\n+    sDamage.dwHitClass = 0x6d;\n+    UNIT::SUnitDmg::DamageApplyDamageToUnit(pGame, pUnit, pTarget, 1, &sDamage);\n+    UNIT::SUnitDmg::GetHitCalculation(pGame, pUnit, pTarget, &sDamage);\n+    return 1;\n+}\n+\n // 1.14d mac: 00259321\n BOOL __fastcall ItemEventFireDamageOnAttacked(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::UNIT * pUnit, ::UNIT * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {\n     D2DamageStrc sDamage;\ndiff --git a/Source/D2Game/Skills/SkillItem.h b/Source/D2Game/Skills/SkillItem.h\nindex 68f10a7..a49c946 100644\n--- a/Source/D2Game/Skills/SkillItem.h\n+++ b/Source/D2Game/Skills/SkillItem.h\n@@ -76,6 +76,7 @@ void __fastcall ProcessPeriodicAuraTick(::SGAMEDATA * pGame, struct UNIT * pUnit\n void __fastcall DeactivateAura(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nOwnerGUID, eD2Skills eSkill);\n BOOL __fastcall ItemEventPhysDamageOnAttacked(::SGAMEDATA * pGame, uint32_t nUnitEvent, struct UNIT * pUnit, struct UNIT * pTarget, struct D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl);\n BOOL __fastcall ItemEventLightningDamageOnAttacked(::SGAMEDATA * pGame, uint32_t nUnitEvent, struct UNIT * pUnit, struct UNIT * pTarget, struct D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl);\n+BOOL __fastcall ItemEventMagicDamageOnAttacked(::SGAMEDATA * pGame, uint32_t nUnitEvent, struct UNIT * pUnit, struct UNIT * pTarget, struct D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl);\n BOOL __fastcall ItemEventFireDamageOnAttacked(::SGAMEDATA * pGame, uint32_t nUnitEvent, struct UNIT * pUnit, struct UNIT * pTarget, struct D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl);\n BOOL __fastcall ItemEventColdDamageWithFreezeLength(::SGAMEDATA * pGame, uint32_t nUnitEvent, struct UNIT * pUnit, struct UNIT * pTarget, struct D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl);\n BOOL __fastcall ItemEventKnockback(::SGAMEDATA * pGame, uint32_t nUnitEvent, struct UNIT * pUnit, struct UNIT * pTarget, struct D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl);\ndiff --git a/Source/D2Game/Skills/SkillsServer.cpp b/Source/D2Game/Skills/SkillsServer.cpp\nindex 42fb024..b2d576b 100644\n--- a/Source/D2Game/Skills/SkillsServer.cpp\n+++ b/Source/D2Game/Skills/SkillsServer.cpp\n@@ -3040,7 +3040,7 @@ D2SUnitEventStrc * __fastcall D2SetAuraEvent(::SGAMEDATA * pGame, ::UNIT * pUnit\n     (D2ItemStatCostItemEventFunc)&D2Game::SKILLS::SkillItem::ItemEventSetRestInPeace,\n     (D2ItemStatCostItemEventFunc)&D2Game::SKILLS::SkillItem::ItemEventCastOnDeath,\n     (D2ItemStatCostItemEventFunc)&D2Game::SKILLS::SkillItem::ItemEventReviveMonster,\n-    nullptr,\n+    (D2ItemStatCostItemEventFunc)&D2Game::SKILLS::SkillItem::ItemEventMagicDamageOnAttacked, // 32\n     nullptr,\n     nullptr,\n     nullptr,\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "Without any code, itemeventfunc1 11 should give fire damage and 12 cold: the game has both and no item uses them. The item says “Attacker Takes Damage of” until you add your own text to a .tbl file. Use ID 360 if you also made the Strength bonus. The bonus can be at most 31.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The tables were checked against 1.14b. The patch fits the Redivivus source at commit 195cba8, other versions need their own."
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "id": "percent-strength",
+ "title": "Bonus of +10% to Strength",
+ "effect": "A new item bonus raises your total Strength by a percentage. The Gnasher gets it instead of +8 to Strength.",
+ "how": "Tables",
+ "scores": {
+  "skill": 3,
+  "work": 2,
+  "effect": 3,
+  "reach": 3,
+  "risk": 2
+ },
+ "steps": [
+  "Copy the item_maxhp_percent row to the end of ItemStatCost.txt and change the copy as below.",
+  "Copy the hp% row to the end of Properties.txt and change the copy. This gives the bonus the short name str%.",
+  "Give str% to The Gnasher in UniqueItems.txt.",
+  "Wear The Gnasher and look at your Strength."
+ ],
+ "tables": [
+  {
+   "file": "ItemStatCost",
+   "key": "Stat",
+   "row": "item_strength_percent",
+   "new": true,
+   "copy": "item_maxhp_percent",
+   "set": [
+    [
+     "ID",
+     "76",
+     "359"
+    ],
+    [
+     "op stat1",
+     "maxhp",
+     "strength"
+    ],
+    [
+     "descpriority",
+     "58",
+     "67"
+    ],
+    [
+     "descfunc",
+     "2",
+     "4"
+    ],
+    [
+     "descval",
+     "2",
+     "1"
+    ],
+    [
+     "descstrpos",
+     "ModStr2g",
+     "ModStr1a"
+    ],
+    [
+     "descstrneg",
+     "ModStr2g",
+     "ModStr1a"
+    ]
+   ]
+  },
+  {
+   "file": "Properties",
+   "key": "code",
+   "row": "str%",
+   "new": true,
+   "copy": "hp%",
+   "set": [
+    [
+     "stat1",
+     "item_maxhp_percent",
+     "item_strength_percent"
+    ]
+   ]
+  },
+  {
+   "file": "UniqueItems",
+   "key": "index",
+   "row": "The Gnasher",
+   "set": [
+    [
+     "prop1",
+     "str",
+     "str%"
+    ],
+    [
+     "min1",
+     "8",
+     "10"
+    ],
+    [
+     "max1",
+     "8",
+     "10"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "ID must be the next free number at the end of the table. Put another stat in op stat1 for Dexterity, Energy or Vitality. Characters who own such an item won't load right in the normal game.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "The way the game adds the percentage was read in the 1.14d source."
+ }
+}
