@@ -1,0 +1,29 @@
+{
+ "id": "more-gamble-items",
+ "title": "More items on the gamble screen",
+ "effect": "The gamble screen fills up, with about 24 items instead of 14.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 3,
+  "work": 1,
+  "effect": 3,
+  "reach": 3,
+  "risk": 2
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as more-gamble-items.patch in that folder and run: git apply more-gamble-items.patch",
+  "Build it as docs/building.md says and put build/d2.exe next to Game.exe in a copy of your 1.14 game.",
+  "Run d2.exe -w and gamble with Gheed."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Game/Unit/SUNITNPC.cpp b/Source/D2Game/Unit/SUNITNPC.cpp\nindex ca9bee5..64e6188 100644\n--- a/Source/D2Game/Unit/SUNITNPC.cpp\n+++ b/Source/D2Game/Unit/SUNITNPC.cpp\n@@ -1722,7 +1722,7 @@ void __fastcall GambleGenerateGambleInventory(::SGAMEDATA * pGame, ::UNIT * pUni\n     D2SeedStrc* pSeed = sunitproxy::GetNpcControl(pGame);\n \n     int nItemCount = 0;\n-    while (nItemCount < 0xe) {\n+    while (nItemCount < 60) {\n       int32_t nItemLevel = (int32_t)(D2_SeedRoll(pSeed) % 10) - 5 + nPlayerLevel;\n       nItemLevel = D2_MIN(D2_MAX(nItemLevel, 5), 0x63);\n \n@@ -1771,7 +1771,7 @@ void __fastcall GambleGenerateGambleInventory(::SGAMEDATA * pGame, ::UNIT * pUni\n         int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pCreatedItem);\n         if (!ITEMS::ItemMode::ItemToInventory(\".\\\\UNIT\\\\SUNITNPC.CPP\", 0xde4, pGame, pUnit, D2Common::Units::GetGUIDInline(pCreatedItem), nPosX, nPosY, 1, 0, pGambleEntry->pInventory)) {\n           ITEMS::Items::Drop::DeleteItemAndFreeUnit(pGame, pCreatedItem);\n-          return;\n+          continue; // no room, try the next one\n         }\n       }\n     }\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "The game makes 60 items and keeps the ones that still fit in the 10 by 10 screen. About 24 comes from a simulation with the item sizes in the tables. For more rings and amulets, copy their rows in Gamble.txt.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8. Other versions need their own patch."
+ }
+}
