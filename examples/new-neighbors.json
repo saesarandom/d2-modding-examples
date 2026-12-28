@@ -34,7 +34,7 @@
   }
  ],
  "code": "",
- "status": "Not tried in the game yet",
+ "status": "Works in the 1.14b game",
  "note": "umon1 is for champions and uniques. The nmon columns are for Nightmare and Hell. Names come from MonStats.txt. On Normal, monsters keep their own level, so pick weak ones.",
  "versions": {
   "for": "1.10 to 1.14",
@@ -44,7 +44,9 @@
    "1.13c",
    "1.14b"
   ],
-  "tested_in_game": [],
+  "tested_in_game": [
+   "1.14b"
+  ],
   "note": "Table edit only."
  },
  "credit": {

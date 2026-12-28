@@ -80,7 +80,7 @@
   }
  ],
  "code": "",
- "status": "Not tried in the game yet",
+ "status": "Works in the 1.14b game",
  "note": "Param4 is the level number from Levels.txt. The author had crashes with levels outside Act 1. The portal says “No Level Name” until you change strLevelLoadFailed in string.tbl. Use this or the monster scroll, not both. Id must be the next free number at the end of the table, and it can differ in other versions or mods.",
  "versions": {
   "for": "1.10 to 1.14",
@@ -90,7 +90,9 @@
    "1.13c",
    "1.14b"
   ],
-  "tested_in_game": [],
+  "tested_in_game": [
+   "1.14b"
+  ],
   "note": "684 is the next free missile number from 1.10 to 1.14b."
  },
  "credit": {

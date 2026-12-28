@@ -397,8 +397,8 @@
   }
  ],
  "code": "",
- "status": "Not tried in the game yet",
- "note": "The author credits Brother Laz’s Median mod for the idea. The CharStats step and the borrowed Frost Nova description are our own shortcut to try it without editing the skill tree. Id must be the next free number at the end of the table, and it can differ in other versions or mods.",
+ "status": "Works in the 1.14b game",
+ "note": "The author credits Brother Laz’s Median mod for the idea. The CharStats step and the borrowed Frost Nova description are our own shortcut to try it without editing the skill tree. That is why Frost Nova looks learned in the tree: the avatar uses its icon and place. Id must be the next free number at the end of the table, and it can differ in other versions or mods.",
  "versions": {
   "for": "1.10 to 1.14",
   "values_match": [
@@ -407,7 +407,9 @@
    "1.13c",
    "1.14b"
   ],
-  "tested_in_game": [],
+  "tested_in_game": [
+   "1.14b"
+  ],
   "note": "684 to 686 and 357 are the next free numbers from 1.10 to 1.14b."
  },
  "credit": {

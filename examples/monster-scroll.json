@@ -95,7 +95,7 @@
   }
  ],
  "code": "",
- "status": "Not tried in the game yet",
+ "status": "Works in the 1.14b game",
  "note": "sHitPar1 is the monster’s hcIdx number in MonStats.txt, and 243 is Diablo. The Sorceress’s own Fire Ball summons him too. Id must be the next free number at the end of the table, and it can differ in other versions or mods.",
  "versions": {
   "for": "1.10 to 1.14",
@@ -105,7 +105,9 @@
    "1.13c",
    "1.14b"
   ],
-  "tested_in_game": [],
+  "tested_in_game": [
+   "1.14b"
+  ],
   "note": "684 is the next free missile number from 1.10 to 1.14b."
  },
  "credit": {

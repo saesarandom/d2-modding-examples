@@ -81,7 +81,7 @@
   }
  ],
  "code": "",
- "status": "Not tried in the game yet",
+ "status": "Works in the 1.14b game",
  "note": "pSpell 10 always casts Fire Ball at level 1, so a mod can have only one such scroll without a code change. What Fire Ball does can be changed in Skills.txt. The name comes from the game’s own text for Fire Ball.",
  "versions": {
   "for": "1.10 to 1.14",
@@ -91,7 +91,9 @@
    "1.13c",
    "1.14b"
   ],
-  "tested_in_game": [],
+  "tested_in_game": [
+   "1.14b"
+  ],
   "note": "Table edits only."
  },
  "credit": {

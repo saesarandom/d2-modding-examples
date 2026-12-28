@@ -39,7 +39,7 @@
   }
  ],
  "code": "",
- "status": "Not tried in the game yet",
+ "status": "Works in the 1.14b game",
  "note": "calc1 is the life, len is the time in frames, 25 a second, and spelldesccalc is the number in the item’s text. Classes and Vitality still raise the real amount.",
  "versions": {
   "for": "1.10 to 1.14",
@@ -49,7 +49,9 @@
    "1.13c",
    "1.14b"
   ],
-  "tested_in_game": [],
+  "tested_in_game": [
+   "1.14b"
+  ],
   "note": "Table edit only."
  },
  "credit": {
