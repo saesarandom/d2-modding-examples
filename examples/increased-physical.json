@@ -1,0 +1,107 @@
+{
+ "id": "increased-physical",
+ "title": "Increased physical damage",
+ "effect": "A new item bonus multiplies your whole physical damage bonus. With 200% from a skill, 500% from items and strength, and 10% of this, you get 770%. Nagelring gets 10%.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 4,
+  "work": 3,
+  "effect": 4,
+  "reach": 4,
+  "risk": 2
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as increased-physical.patch in that folder and run: git apply increased-physical.patch",
+  "Build it as docs/building.md says and put build/d2.exe next to Game.exe in a copy of your 1.14 game.",
+  "Copy the passive_pois_mastery row to the end of ItemStatCost.txt and the extra-pois row to the end of Properties.txt. Change the copies as below.",
+  "Give extra-phys to Nagelring in UniqueItems.txt.",
+  "Start the game with d2.exe -w -direct -txt and compare the attack damage on the character screen with the ring on and off."
+ ],
+ "tables": [
+  {
+   "file": "ItemStatCost",
+   "key": "Stat",
+   "row": "increased_phys_dmg",
+   "new": true,
+   "copy": "passive_pois_mastery",
+   "set": [
+    [
+     "ID",
+     "332",
+     "359"
+    ],
+    [
+     "descpriority",
+     "88",
+     ""
+    ],
+    [
+     "descfunc",
+     "4",
+     ""
+    ],
+    [
+     "descval",
+     "1",
+     ""
+    ],
+    [
+     "descstrpos",
+     "ModitemdamPoissk",
+     ""
+    ],
+    [
+     "descstrneg",
+     "ModitemdamPoissk",
+     ""
+    ]
+   ]
+  },
+  {
+   "file": "Properties",
+   "key": "code",
+   "row": "extra-phys",
+   "new": true,
+   "copy": "extra-pois",
+   "set": [
+    [
+     "stat1",
+     "passive_pois_mastery",
+     "increased_phys_dmg"
+    ]
+   ]
+  },
+  {
+   "file": "UniqueItems",
+   "key": "index",
+   "row": "Nagelring",
+   "set": [
+    [
+     "prop5",
+     "",
+     "extra-phys"
+    ],
+    [
+     "min5",
+     "",
+     "10"
+    ],
+    [
+     "max5",
+     "",
+     "10"
+    ]
+   ]
+  }
+ ],
+ "code": "diff --git a/Source/D2Client/UI/SkillDesc.cpp b/Source/D2Client/UI/SkillDesc.cpp\nindex 943429f..01617c0 100644\n--- a/Source/D2Client/UI/SkillDesc.cpp\n+++ b/Source/D2Client/UI/SkillDesc.cpp\n@@ -1171,8 +1171,8 @@ static BOOL __stdcall sCalcWeaponDamageRange(int * pnMinDamage, int * pnMaxDamag\n       nDamagePctBonus = -0x5a;\n     }\n \n-    *pnMinDamage = (nMinPctBonus + nDamagePctBonus + 100) * *pnMinDamage / 100 + nItemBonus + nFlatDamageBonus;\n-    *pnMaxDamage = (nMaxPctBonus + nDamagePctBonus + 100) * *pnMaxDamage / 100 + nItemBonus + nFlatDamageBonus;\n+    *pnMinDamage = (D2Common::Stats::StatsEx::IncreasePhysBonus(pUnit, nMinPctBonus + nDamagePctBonus) + 100) * *pnMinDamage / 100 + nItemBonus + nFlatDamageBonus;\n+    *pnMaxDamage = (D2Common::Stats::StatsEx::IncreasePhysBonus(pUnit, nMaxPctBonus + nDamagePctBonus) + 100) * *pnMaxDamage / 100 + nItemBonus + nFlatDamageBonus;\n     return 1;\n }\n \ndiff --git a/Source/D2Common/D2Common.h b/Source/D2Common/D2Common.h\nindex e2eac02..5678726 100644\n--- a/Source/D2Common/D2Common.h\n+++ b/Source/D2Common/D2Common.h\n@@ -5304,6 +5304,8 @@ int32_t __stdcall GetUnitStat(struct UNIT * pUnit, eD2UnitStat eUnitStat, uint16\n // Returns unsigned stat value for the given stat ID and layer from the unit's D2StatListExStrc. Uses ItemStatCost.txt minimum/shifted calculation.\n // @blizzard StatsGetCurrentStat\n int __stdcall StatsGetCurrentStat(struct UNIT * pUnit, eD2UnitStat eUnitStat, uint16_t nLayer);\n+// Raises a positive damage bonus by stat 359 (increased_phys_dmg): 700 with 10% becomes 770\n+int __stdcall IncreasePhysBonus(struct UNIT * pUnit, int nPercent);\n int32_t __stdcall UnitGetStatValueUnchecked(struct UNIT * pUnit, eD2UnitStat eUnitStat, uint32_t nLayer);\n int32_t __stdcall GetStatBonusFromLists(struct UNIT * pUnit, eD2UnitStat eUnitStat, uint32_t nLayer);\n struct D2StatListExStrc * __stdcall GetStatsByState(struct UNIT * pUnit, eD2States eState);\ndiff --git a/Source/D2Common/Skills/Skills.cpp b/Source/D2Common/Skills/Skills.cpp\nindex 54767b3..0a35fc4 100644\n--- a/Source/D2Common/Skills/Skills.cpp\n+++ b/Source/D2Common/Skills/Skills.cpp\n@@ -2430,7 +2430,7 @@ void __stdcall CalcKickDamage(UNIT * pUnit, int * pnMinDamage, int * pnMaxDamage\n           nMaxDamage = nMinDamage;\n         }\n \n-        *pnDamagePercent += nMaxDamagePercent + nDamageBonus;\n+        *pnDamagePercent = Stats::StatsEx::IncreasePhysBonus(pUnit, *pnDamagePercent + nMaxDamagePercent + nDamageBonus);\n         *pnMinDamage += nMinDamage;\n         *pnMaxDamage += nMaxDamage;\n       }\ndiff --git a/Source/D2Common/Stats/StatsEx.cpp b/Source/D2Common/Stats/StatsEx.cpp\nindex ed67f32..e6fe1c0 100644\n--- a/Source/D2Common/Stats/StatsEx.cpp\n+++ b/Source/D2Common/Stats/StatsEx.cpp\n@@ -539,6 +539,13 @@ int __stdcall StatsGetCurrentStat(UNIT * pUnit, eD2UnitStat eUnitStat, uint16_t\n     return sGetStatValueByKey(pUnit->pStatsEx, (eUnitStat << 0x10) + (uint32_t)nLayer, pItemStatCostTxt);\n }\n \n+int __stdcall IncreasePhysBonus(UNIT * pUnit, int nPercent) {\n+    if (nPercent <= 0) {\n+      return nPercent;\n+    }\n+    return nPercent + nPercent * StatsGetCurrentStat(pUnit, (eD2UnitStat)359, 0) / 100;\n+}\n+\n // 1.14d mac: 001964b3\n int32_t __stdcall GetStatFromBaseArrayThunk(D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, uint32_t nLayer) {\n     int32_t nStatValue = GetStatFromBaseArray(pStatList, eUnitStat, (uint16_t)nLayer);\ndiff --git a/Source/D2Common/Stats/StatsEx.h b/Source/D2Common/Stats/StatsEx.h\nindex d852492..aaff688 100644\n--- a/Source/D2Common/Stats/StatsEx.h\n+++ b/Source/D2Common/Stats/StatsEx.h\n@@ -69,6 +69,8 @@ int32_t __stdcall GetUnitStat(struct UNIT * pUnit, eD2UnitStat eUnitStat, uint16\n // Returns unsigned stat value for the given stat ID and layer from the unit's D2StatListExStrc. Uses ItemStatCost.txt minimum/shifted calculation.\n // @blizzard StatsGetCurrentStat\n int __stdcall StatsGetCurrentStat(struct UNIT * pUnit, eD2UnitStat eUnitStat, uint16_t nLayer);\n+// Raises a positive damage bonus by stat 359 (increased_phys_dmg): 700 with 10% becomes 770\n+int __stdcall IncreasePhysBonus(struct UNIT * pUnit, int nPercent);\n int32_t __stdcall UnitGetStatValueUnchecked(struct UNIT * pUnit, eD2UnitStat eUnitStat, uint32_t nLayer);\n int32_t __stdcall GetStatBonusFromLists(struct UNIT * pUnit, eD2UnitStat eUnitStat, uint32_t nLayer);\n struct D2StatListExStrc * __stdcall GetStatsByState(struct UNIT * pUnit, eD2States eState);\ndiff --git a/Source/D2Common/Units/Missile.cpp b/Source/D2Common/Units/Missile.cpp\nindex 4c792b5..1b8cd66 100644\n--- a/Source/D2Common/Units/Missile.cpp\n+++ b/Source/D2Common/Units/Missile.cpp\n@@ -1291,6 +1291,9 @@ void __stdcall EvaluateMissileFormula(D2MissileDamageDataStrc * pMissileDamageDa\n     } else {\n       nDamagePercent += nItemMaxDmgPercent;\n     }\n+    if (nSourceDamage) {\n+      nDamagePercent = Stats::StatsEx::IncreasePhysBonus(pUnit, nDamagePercent);\n+    }\n     if (nDamagePercent <= -90) {\n       nDamagePercent = -90;\n     }\ndiff --git a/Source/D2Game/Unit/SUnitDmg.cpp b/Source/D2Game/Unit/SUnitDmg.cpp\nindex 568307a..5a5fd81 100644\n--- a/Source/D2Game/Unit/SUnitDmg.cpp\n+++ b/Source/D2Game/Unit/SUnitDmg.cpp\n@@ -575,8 +575,8 @@ uint32_t __fastcall DamageCalcPhysicalDamage(::UNIT * pUnit, int32_t bUseWeaponS\n     }\n     int32_t nDamage = nFlatDamage;\n     if (nMaxDmg > 0) {\n-      int32_t nMinDamage = nMinDmg + D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMinDmg, nMinDamagePercent + nBonusPercent, 100);\n-      int32_t nMaxDamage = nMaxDmg + D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxDmg, nMaxDamagePercent + nBonusPercent, 100);\n+      int32_t nMinDamage = nMinDmg + D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMinDmg, D2Common::Stats::StatsEx::IncreasePhysBonus(pUnit, nMinDamagePercent + nBonusPercent), 100);\n+      int32_t nMaxDamage = nMaxDmg + D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxDmg, D2Common::Stats::StatsEx::IncreasePhysBonus(pUnit, nMaxDamagePercent + nBonusPercent), 100);\n       nDamage = nMinDamage + nFlatDamage;\n       if (nMaxDamage > nMinDamage) {\n         nDamage += D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nMaxDamage - nMinDamage);\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "It counts skills, strength, dexterity and enhanced damage from armor, jewelry and charms, for melee, arrows, throws and kicks. Enhanced damage on the weapon itself is not multiplied, because the game already puts it into the weapon's own damage. The throw damage text still shows the old number, and the item doesn't show the bonus until you add a text for it in a .tbl file. The number 359 in the code must match ID in the table, so change both if you already use it.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The tables were checked against 1.14b. The patch fits the Redivivus source at commit 195cba8, other versions need their own."
+ }
+}
