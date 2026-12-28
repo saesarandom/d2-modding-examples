@@ -1,0 +1,319 @@
+{
+ "id": "safe-entrances",
+ "title": "No monsters at outdoor entrances",
+ "effect": "Monsters outdoors keep almost twice the distance from cave and dungeon entrances when an area fills up.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 2,
+  "effect": 3,
+  "reach": 4,
+  "risk": 1
+ },
+ "steps": [
+  "In Levels.txt, change WarpDist from 2025 to 6400 in the outdoor areas below.",
+  "Start the game with -direct -txt.",
+  "Leave a cave into the open and look how far the first monsters are."
+ ],
+ "tables": [
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 1 - Wilderness 1",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 1 - Wilderness 2",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 1 - Wilderness 3",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 1 - Wilderness 4",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 1 - Wilderness 5",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 1 - Wilderness 6",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 1 - Graveyard",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 1 - Monastery",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 1 - Courtyard 1",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 1 - Courtyard 2",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 2 - Desert 1",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 2 - Desert 2",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 2 - Desert 3",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 2 - Desert 5",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 3 - Jungle 1",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 3 - Jungle 3",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 3 - Kurast 2",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 3 - Kurast 3",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 3 - Kurast 4",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 3 - Travincal",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 4 - Mesa 3",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 4 - Diablo 1",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 5 - Barricade 2",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  },
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 5 - Barricade Snow",
+   "set": [
+    [
+     "WarpDist",
+     "2025",
+     "6400"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "WarpDist is a distance multiplied by itself: 2025 is 45 steps (9 floor tiles), 6400 is 80 steps (16 tiles). The game already has this rule, it is only small. It covers entrances with a warp and the place where you arrive, not the open borders between two areas. Wandering monsters and members of a pack can still stand a bit closer, and monsters can walk there. Very high numbers leave small areas empty.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "The values are from 1.14b. The way the game reads them was checked in the 1.14d source."
+ }
+}

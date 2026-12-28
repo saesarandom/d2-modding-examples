@@ -1,0 +1,115 @@
+{
+ "id": "skill-level-25",
+ "title": "Raise skills to level 25",
+ "effect": "You can put 25 points in a skill instead of 20.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 2,
+  "effect": 4,
+  "reach": 5,
+  "risk": 1
+ },
+ "steps": [
+  "In Skills.txt, change maxlvl from 20 to 25 in every row that has a class in charclass. The table below shows one row from each class, and all 210 change the same way.",
+  "Leave the rows with an empty charclass alone. Those are monster and item skills.",
+  "Start the game with -direct -txt and put more than 20 points in one skill."
+ ],
+ "tables": [
+  {
+   "file": "Skills",
+   "key": "skill",
+   "row": "Magic Arrow",
+   "set": [
+    [
+     "maxlvl",
+     "20",
+     "25"
+    ]
+   ]
+  },
+  {
+   "file": "Skills",
+   "key": "skill",
+   "row": "Fire Bolt",
+   "set": [
+    [
+     "maxlvl",
+     "20",
+     "25"
+    ]
+   ]
+  },
+  {
+   "file": "Skills",
+   "key": "skill",
+   "row": "Teeth",
+   "set": [
+    [
+     "maxlvl",
+     "20",
+     "25"
+    ]
+   ]
+  },
+  {
+   "file": "Skills",
+   "key": "skill",
+   "row": "Sacrifice",
+   "set": [
+    [
+     "maxlvl",
+     "20",
+     "25"
+    ]
+   ]
+  },
+  {
+   "file": "Skills",
+   "key": "skill",
+   "row": "Bash",
+   "set": [
+    [
+     "maxlvl",
+     "20",
+     "25"
+    ]
+   ]
+  },
+  {
+   "file": "Skills",
+   "key": "skill",
+   "row": "Raven",
+   "set": [
+    [
+     "maxlvl",
+     "20",
+     "25"
+    ]
+   ]
+  },
+  {
+   "file": "Skills",
+   "key": "skill",
+   "row": "Fire Trauma",
+   "set": [
+    [
+     "maxlvl",
+     "20",
+     "25"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "Each skill level still needs one more character level, so level 25 of a level 30 skill needs character level 54. You also get no extra points: 25 in one skill means 5 fewer elsewhere. The more-skill-points example fits well with it.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "The values are from 1.14b. The way the game reads them was checked in the 1.14d source."
+ }
+}

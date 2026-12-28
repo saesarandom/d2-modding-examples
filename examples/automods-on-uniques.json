@@ -1,0 +1,29 @@
+{
+ "id": "automods-on-uniques",
+ "title": "Automods on set and unique items",
+ "effect": "Set and unique class items also roll a built-in bonus, like the resistances on a normal Paladin shield.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 3,
+  "work": 1,
+  "effect": 4,
+  "reach": 3,
+  "risk": 2
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as automods-on-uniques.patch in that folder and run: git apply automods-on-uniques.patch",
+  "Build it as docs/building.md says and put build/d2.exe next to Game.exe in a copy of your 1.14 game.",
+  "Run d2.exe -w and find or gamble a set or unique Paladin shield, Sorceress orb, Necromancer head or Amazon weapon."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Game/Items/Items/Drop.cpp b/Source/D2Game/Items/Items/Drop.cpp\nindex 3444e21..20d9542 100644\n--- a/Source/D2Game/Items/Items/Drop.cpp\n+++ b/Source/D2Game/Items/Items/Drop.cpp\n@@ -1206,6 +1206,8 @@ int __fastcall ApplyQualityAndAffixes(::SGAMEDATA * pGame, ::UNIT * * ppItem, D2\n         case QUALITY_MAGIC:\n         case QUALITY_RARE:\n         case QUALITY_CRAFTED:\n+        case QUALITY_SET:\n+        case QUALITY_UNIQUE:\n         case QUALITY_TAMPERED: {\n           int32_t nAutoPrefix = (uint16_t)pItemTxt->wAutoPrefix;\n           if (nAutoPrefix) {\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "Two added lines: the game has a list of qualities that get automods, and set and unique were left out. Only new items get the bonus. An item type needs a number in the auto prefix column of Weapons.txt or Armor.txt, and in the normal game only those class items have one. Fill it in for other types to give them automods too. Remove the QUALITY_SET line if you want it only on uniques.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8. Other versions need their own patch."
+ }
+}
