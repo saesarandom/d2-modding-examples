@@ -1,0 +1,29 @@
+{
+ "id": "own-class-oskill-9",
+ "title": "Raise the limit for your own class's skills on items",
+ "effect": "Items that give a skill to any class can add up to 9 levels to a skill of your own class, not just 3. A Barbarian gets all 6 levels of Battle Orders from Call to Arms.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 3,
+  "work": 1,
+  "effect": 3,
+  "reach": 3,
+  "risk": 1
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as own-class-oskill-9.patch in that folder and run: git apply own-class-oskill-9.patch",
+  "Build it as docs/building.md says and put build/d2.exe next to Game.exe in a copy of your 1.14 game.",
+  "Run d2.exe -w, wear an item with more than +3 to a skill of your own class and look at the skill's level."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Common/Skills/Skills.cpp b/Source/D2Common/Skills/Skills.cpp\nindex efd0ab4..54767b3 100644\n--- a/Source/D2Common/Skills/Skills.cpp\n+++ b/Source/D2Common/Skills/Skills.cpp\n@@ -899,8 +899,8 @@ static int32_t __stdcall sGetLevelBonus(D2SkillStrc * pSkill, UNIT * pUnit) {\n         }\n \n         int32_t nBonus = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_NONCLASSSKILL, nSkillId);\n-        if (nBonus > 3) {\n-          nBonus = 3;\n+        if (nBonus > 9) {\n+          nBonus = 9;\n         }\n         nSkillLevel += nBonus;\n       } else {\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "The limit counts all such items together. Other classes never had a limit. Monsters and mercenaries keep the limit of 3, because it's a separate line in the same function.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8. Other versions need their own patch."
+ }
+}
