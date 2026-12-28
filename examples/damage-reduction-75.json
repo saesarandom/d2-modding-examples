@@ -1,7 +1,7 @@
 {
  "id": "damage-reduction-75",
  "title": "Damage reduction up to 75%",
- "effect": "Physical damage reduced by % works up to 75% on a player, not only 50%.",
+ "effect": "Physical damage reduced by % works up to 75% on players and mercenaries, not only 50%.",
  "how": "Engine code",
  "scores": {
   "skill": 3,
