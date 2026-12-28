@@ -1,0 +1,29 @@
+{
+ "id": "more-skill-points",
+ "title": "More skill points at higher levels",
+ "effect": "Each new level gives 1 skill point up to level 9, 2 from level 10 to 49 and 3 from level 50 to 99.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 3,
+  "work": 2,
+  "effect": 4,
+  "reach": 5,
+  "risk": 2
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as more-skill-points.patch in that folder and run: git apply more-skill-points.patch",
+  "Build it as docs/building.md says and put build/d2.exe next to Game.exe in a copy of your 1.14 game.",
+  "Run d2.exe -w and level a character from 9 to 10. You get 2 points."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Game/Unit/SUnitMsg.cpp b/Source/D2Game/Unit/SUnitMsg.cpp\nindex 243b92c..ab5ae70 100644\n--- a/Source/D2Game/Unit/SUnitMsg.cpp\n+++ b/Source/D2Game/Unit/SUnitMsg.cpp\n@@ -251,7 +251,11 @@ void __fastcall PlayerStatsLevelUp(::SGAMEDATA * pGame, ::UNIT * pUnit) {\n       const int nStamina = D2Common::Stats::StatsEx::GetMaxStaminaFromUnit(pUnit);\n       D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_STAMINA, nStamina, 0);\n       D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_STATPTS, pCharStats->StatPerLevel * nGained, 0);\n-      D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_NEWSKILLS, nGained, 0);\n+      int nSkillPoints = 0;\n+      for (int i = nPreviousLevel + 1; i <= nLevel; ++i) {\n+        nSkillPoints += i < 10 ? 1 : i < 50 ? 2 : 3;\n+      }\n+      D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_NEWSKILLS, nSkillPoints, 0);\n       sunitproxy::RefreshGambleForAllNpcs(pGame, pUnit, nLevel);\n       SUnit::InitUpdateEventAttachEventSound(pUnit, UNITEVENTCALLBACK_AITHINK, pUnit);\n       PlayerBroadcastPartyInfo(pGame, pUnit);\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "A level 99 character gets 238 points from levels and 12 from quests, 250 in all. The save file holds at most 255 unspent points, so for bigger numbers raise CSvBits of newskills in ItemStatCost.txt, but then old saves won't load. Characters you already have keep the points they got before.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8. Other versions need their own patch."
+ }
+}
