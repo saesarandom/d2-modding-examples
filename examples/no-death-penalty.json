@@ -1,0 +1,30 @@
+{
+ "id": "no-death-penalty",
+ "title": "Death costs nothing",
+ "effect": "You keep all your gold and experience when you die.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 3,
+  "work": 2,
+  "effect": 4,
+  "reach": 4,
+  "risk": 2
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as no-death-penalty.patch in that folder and run: git apply no-death-penalty.patch",
+  "Build it as docs/building.md says. You get build/d2.exe.",
+  "Put d2.exe next to Game.exe in a copy of your 1.14 game and run d2.exe -w.",
+  "Die on Nightmare with some gold on you."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Game/Player/Player.cpp b/Source/D2Game/Player/Player.cpp\nindex 8493305..d0e0e2e 100644\n--- a/Source/D2Game/Player/Player.cpp\n+++ b/Source/D2Game/Player/Player.cpp\n@@ -926,6 +926,7 @@ static void __stdcall ExpApplyDeathExpPenalty(::SGAMEDATA * pGame, ::UNIT * pUni\n \n // 1.14d mac: 001f8346\n void __fastcall HandleDeathPenalties(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pKillerUnit) {\n+    return; // no gold or experience lost\n     sApplyGoldPenaltyOnDeath(pGame, pKillerUnit, pUnit);\n     if (pKillerUnit) {\n       ::UNIT* pOwnerUnit;\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "Your equipment still stays on the corpse.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8. Other versions need their own patch."
+ }
+}

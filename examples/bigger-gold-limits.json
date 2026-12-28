@@ -1,0 +1,30 @@
+{
+ "id": "bigger-gold-limits",
+ "title": "Carry more gold",
+ "effect": "You can carry 100,000 gold per level instead of 10,000, and the stash holds 30 million instead of 2.5 million.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 3,
+  "work": 2,
+  "effect": 3,
+  "reach": 4,
+  "risk": 3
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as bigger-gold-limits.patch in that folder and run: git apply bigger-gold-limits.patch",
+  "Build it as docs/building.md says. You get build/d2.exe.",
+  "Put d2.exe next to Game.exe in a copy of your 1.14 game and run d2.exe -w.",
+  "Pick up or sell until you have more than 10,000 gold per level."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Common/Units/Units.cpp b/Source/D2Common/Units/Units.cpp\nindex f3c98c5..a0ab7a5 100644\n--- a/Source/D2Common/Units/Units.cpp\n+++ b/Source/D2Common/Units/Units.cpp\n@@ -2686,7 +2686,7 @@ uint32_t __stdcall GetHealingCost(UNIT * nMpDeficit) {\n // 1.14d mac: 001927a7\n int32_t __stdcall GetInventoryGoldLimit(UNIT * pUnit) {\n     int32_t nLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);\n-    return nLevel * 10000;\n+    return nLevel * 100000;\n }\n \n void __stdcall Unknown7(UNIT * pUnit, int32_t nUnused) {\n@@ -2970,7 +2970,7 @@ int32_t __stdcall GetWeaponGUID(UNIT * pUnit) {\n \n // 1.14d mac: 00192f65\n uint32_t __stdcall GetStashGoldLimit(UNIT * pUnit) {\n-    return 2500000;\n+    return 30000000;\n }\n \n // 1.14d mac: 00192f6f\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "Don't open that character in the normal game: it sets gold over its own limit to 0. The save file has room for about 33 million.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8. Other versions need their own patch."
+ }
+}

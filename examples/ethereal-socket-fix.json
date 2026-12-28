@@ -1,0 +1,34 @@
+{
+ "id": "ethereal-socket-fix",
+ "title": "Fix the ethereal armor socket bug",
+ "effect": "Adding sockets to ethereal armor in the cube no longer raises its defense by half again.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 3,
+  "work": 2,
+  "effect": 2,
+  "reach": 2,
+  "risk": 2
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as ethereal-socket-fix.patch in that folder and run: git apply ethereal-socket-fix.patch",
+  "Build it as docs/building.md says. You get build/d2.exe.",
+  "Put d2.exe next to Game.exe in a copy of your 1.14 game and run d2.exe -w.",
+  "Socket an ethereal armor in the cube. Its defense stays the same."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Common/Items/ItemMods.cpp b/Source/D2Common/Items/ItemMods.cpp\nindex 7194241..43ac98a 100644\n--- a/Source/D2Common/Items/ItemMods.cpp\n+++ b/Source/D2Common/Items/ItemMods.cpp\n@@ -3527,12 +3527,6 @@ void __stdcall ApplyRunewordProperties(UNIT * pUnit, D2SetsTxtFStrc * pProperty,\n     }\n \n     sApplyPropertyToUnitStats(7, nullptr, pUnit, pProperty, 0, 0, 0, pProperty, 0, 0x40, nullptr);\n-    BOOL bIsEthereal = Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_ETHEREAL, 0x858, \".\\\\ITEMS\\\\ItemMods.cpp\");\n-    if (!bIsEthereal) {\n-      return;\n-    }\n-\n-    ApplyEtherealBonus(pUnit);\n }\n \n // The number of Properties.txt records. 0065c5d0 has no callers.\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "The cube gave the ethereal bonus a second time for every property it added. The first bonus, when the item drops, stays.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8. Other versions need their own patch."
+ },
+ "credit": {
+  "text": "After an idea in devurandom's BaseMod",
+  "url": "https://d2mods.info/forum/viewtopic.php?p=495232#p495232"
+ }
+}

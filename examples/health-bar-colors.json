@@ -1,0 +1,34 @@
+{
+ "id": "health-bar-colors",
+ "title": "Health bar that changes color",
+ "effect": "The bar behind a monster's name is green, then yellow below half life and red below a quarter.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 3,
+  "work": 2,
+  "effect": 3,
+  "reach": 5,
+  "risk": 2
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as health-bar-colors.patch in that folder and run: git apply health-bar-colors.patch",
+  "Build it as docs/building.md says. You get build/d2.exe.",
+  "Put d2.exe next to Game.exe in a copy of your 1.14 game and run d2.exe -w.",
+  "Point at a monster and hit it until the bar changes."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Win/Src/D2WinFont.cpp b/Source/D2Win/Src/D2WinFont.cpp\nindex 29cb88c..0ff9046 100644\n--- a/Source/D2Win/Src/D2WinFont.cpp\n+++ b/Source/D2Win/Src/D2WinFont.cpp\n@@ -1222,9 +1222,9 @@ void __stdcall DrawUnitNameUnderCursor() {\n     nY = D2_MIN(D2_MAX(nY, nHeight - 5), nScreenHeight - 5);\n \n     if (DisplayedTooltip.nLoadProgress) {\n-      if (!gcTooltipBarColor) {\n-        gcTooltipBarColor = D2WinPalette::GetColorFromCurrentPallete(0x50, 0, 0);\n-      }\n+      // 128 is full life: green above half, yellow above a quarter, then red\n+      const int nLife = DisplayedTooltip.nLoadProgress;\n+      gcTooltipBarColor = D2WinPalette::GetColorFromCurrentPallete(nLife > 64 ? 0 : 0x50, nLife > 32 ? 0x50 : 0, 0);\n \n       int nFilledWidth = nWidth * DisplayedTooltip.nLoadProgress >> 7;\n       int nRight = nFilledWidth + nX;\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "Other players and mercenaries use the same bar, so theirs changes too.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8. Other versions need their own patch."
+ },
+ "credit": {
+  "text": "After an idea in devurandom's BaseMod",
+  "url": "https://d2mods.info/forum/viewtopic.php?p=495232#p495232"
+ }
+}

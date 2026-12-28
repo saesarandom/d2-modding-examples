@@ -1,0 +1,34 @@
+{
+ "id": "animated-items",
+ "title": "Animated inventory items",
+ "effect": "Item pictures with more than one frame play as an animation in the inventory.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 4,
+  "work": 4,
+  "effect": 4,
+  "reach": 4,
+  "risk": 3
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as animated-items.patch in that folder and run: git apply animated-items.patch",
+  "Build it as docs/building.md says. You get build/d2.exe.",
+  "Put d2.exe next to Game.exe in a copy of your 1.14 game and run d2.exe -w.",
+  "Save an item picture as a DC6 with several frames in one direction, name it in the invfile column and look at the item."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Client/Engine/Gfx.cpp b/Source/D2Client/Engine/Gfx.cpp\nindex 2d0b26c..16b5be5 100644\n--- a/Source/D2Client/Engine/Gfx.cpp\n+++ b/Source/D2Client/Engine/Gfx.cpp\n@@ -1267,6 +1267,11 @@ uint32_t __fastcall DrawItemGfx(::UNIT * pUnit, int32_t nX, int32_t nY) {\n       return 0;\n     }\n \n+    // Pictures with more than one frame play at 10 frames a second\n+    if (eItemType != ITEMTYPE_GOLD && D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1) && sGfxData.dwCelsPerDirection > 1) {\n+      sGfxData.dwCel = GetTickCount() / 100 % sGfxData.dwCelsPerDirection;\n+    }\n+\n     int nDrawX = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1);\n     uint32_t bOnScreen = nDrawX ? GfxUtil::IsDC6BlockOnScreen(sGfxData.hCel, nX, D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.hCel) + nY, 0) : 0;\n     if (!bOnScreen) {\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "The patch only plays the frames, you have to draw them. Gold is left out because it uses its pictures for the size of the pile.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8. Other versions need their own patch."
+ },
+ "credit": {
+  "text": "After an idea in devurandom's BaseMod",
+  "url": "https://d2mods.info/forum/viewtopic.php?p=495232#p495232"
+ }
+}

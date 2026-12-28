@@ -1,0 +1,34 @@
+{
+ "id": "start-no-pickup",
+ "title": "Start with nopickup on",
+ "effect": "You can't click items on the ground until you type /nopickup, so you don't grab them in a fight.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 3,
+  "work": 2,
+  "effect": 2,
+  "reach": 4,
+  "risk": 1
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as start-no-pickup.patch in that folder and run: git apply start-no-pickup.patch",
+  "Build it as docs/building.md says. You get build/d2.exe.",
+  "Put d2.exe next to Game.exe in a copy of your 1.14 game and run d2.exe -w.",
+  "Drop an item and try to click it, then type /nopickup and try again."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Client/Game/Select.cpp b/Source/D2Client/Game/Select.cpp\nindex 2305763..db52f5b 100644\n--- a/Source/D2Client/Game/Select.cpp\n+++ b/Source/D2Client/Game/Select.cpp\n@@ -197,7 +197,7 @@ namespace D2Client::_Selection {\n UNIT_TYPE eSelectedUnitType = 0; D2_GLOBAL_GUARD(eSelectedUnitType, \"D2Client::_Selection::eSelectedUnitType\");\n } // namespace D2Client::_Selection\n namespace D2Client::GAME::Select {\n-uint32_t gbSuppressItemSelection = 0; D2_GLOBAL_GUARD(gbSuppressItemSelection, \"D2Client::GAME::Select::gbSuppressItemSelection\");\n+uint32_t gbSuppressItemSelection = 1; D2_GLOBAL_GUARD(gbSuppressItemSelection, \"D2Client::GAME::Select::gbSuppressItemSelection\");\n } // namespace D2Client::GAME::Select\n namespace D2Client::_Selection {\n BOOL bHasSelectedUnit = 0; D2_GLOBAL_GUARD(bHasSelectedUnit, \"D2Client::_Selection::bHasSelectedUnit\");\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "The /nopickup command switches it off and on as before.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8. Other versions need their own patch."
+ },
+ "credit": {
+  "text": "After an idea in devurandom's BaseMod",
+  "url": "https://d2mods.info/forum/viewtopic.php?p=495232#p495232"
+ }
+}

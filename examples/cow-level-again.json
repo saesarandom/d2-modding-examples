@@ -1,0 +1,34 @@
+{
+ "id": "cow-level-again",
+ "title": "Cow Level after the Cow King",
+ "effect": "You can open the Secret Cow Level again after killing the Cow King.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 3,
+  "work": 2,
+  "effect": 3,
+  "reach": 3,
+  "risk": 2
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as cow-level-again.patch in that folder and run: git apply cow-level-again.patch",
+  "Build it as docs/building.md says. You get build/d2.exe.",
+  "Put d2.exe next to Game.exe in a copy of your 1.14 game and run d2.exe -w.",
+  "With a character who killed the Cow King, put Wirt's Leg and a Tome of Town Portal in the cube."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Game/Quests/A1Q4.cpp b/Source/D2Game/Quests/A1Q4.cpp\nindex 5775103..ab9fb21 100644\n--- a/Source/D2Game/Quests/A1Q4.cpp\n+++ b/Source/D2Game/Quests/A1Q4.cpp\n@@ -1655,7 +1655,7 @@ BOOL __fastcall CubeSpecialOutputCowPortal(::SGAMEDATA * pGame, ::UNIT * pPlayer\n     if (!bCowLevelAlreadyUsed) {\n       BOOL bResult;\n       /* GetQuestState(Step0x10): cow level already discovered (stored in A1Q4 record)\n-                         -> refuse */ bResult = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pPlayer), QUEST_TheSearchForCain, QUESTSTATE_Step0x10);\n+                         -> refuse */ bResult = FALSE; // the Cow King may already be dead\n       if (!bResult) {\n         if (!pGame->fExpansion) {\n           bResult = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pPlayer), QUEST_TerrorsEnd, QUESTSTATE_Completed);\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "Still one portal per game, and you still have to finish the last act first.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8. Other versions need their own patch."
+ },
+ "credit": {
+  "text": "After an idea in devurandom's BaseMod",
+  "url": "https://d2mods.info/forum/viewtopic.php?p=495232#p495232"
+ }
+}

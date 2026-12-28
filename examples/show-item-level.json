@@ -1,0 +1,34 @@
+{
+ "id": "show-item-level",
+ "title": "Item level in the name",
+ "effect": "Every item shows its item level after the name, for example Ring (45).",
+ "how": "Engine code",
+ "scores": {
+  "skill": 4,
+  "work": 2,
+  "effect": 3,
+  "reach": 5,
+  "risk": 2
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as show-item-level.patch in that folder and run: git apply show-item-level.patch",
+  "Build it as docs/building.md says. You get build/d2.exe.",
+  "Put d2.exe next to Game.exe in a copy of your 1.14 game and run d2.exe -w.",
+  "Point at any ring or armor."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Client/UI/Inv.cpp b/Source/D2Client/UI/Inv.cpp\nindex e12e3b4..f125ed2 100644\n--- a/Source/D2Client/UI/Inv.cpp\n+++ b/Source/D2Client/UI/Inv.cpp\n@@ -6450,6 +6450,14 @@ void __fastcall GetItemName(::UNIT * pUnit, uint16_t * wBuffer, int nSize) {\n     }\n \n     sFormatPlayerNameOnItem(pUnit, wBuffer);\n+    const int nItemLevel = D2Common::ITEMS::Items::GetItemDataItemLevel(pUnit);\n+    if (nItemLevel > 1) {\n+      char szLevel[16];\n+      uint16_t wszLevel[16] = {};\n+      sprintf(szLevel, \" (%d)\", nItemLevel);\n+      D2Lang::Unicode::UNISYS::win2Unicode(wszLevel, szLevel, _countof(wszLevel) - 1);\n+      D2Lang::Unicode::UNISYS::toUnicode(wBuffer, wszLevel);\n+    }\n     ui::MoveArgumentToEAX(wBuffer);\n     if (pItemStats->bQuest) {\n       if (pItemStats->bQuestDiffCheck && D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_QUESTITEMDIFFICULTY, 0) < GAME::Game::GetDificulity()) {\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "Items of level 1 show nothing. Potions and other simple items always count as level 1.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8. Other versions need their own patch."
+ },
+ "credit": {
+  "text": "After an idea in devurandom's BaseMod",
+  "url": "https://d2mods.info/forum/viewtopic.php?p=495232#p495232"
+ }
+}

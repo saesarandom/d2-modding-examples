@@ -1,0 +1,34 @@
+{
+ "id": "players-8",
+ "title": "Always start as players 8",
+ "effect": "Monsters have the life and give the experience of an 8 player game, without typing /players 8.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 3,
+  "work": 2,
+  "effect": 4,
+  "reach": 5,
+  "risk": 2
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as players-8.patch in that folder and run: git apply players-8.patch",
+  "Build it as docs/building.md says. You get build/d2.exe.",
+  "Put d2.exe next to Game.exe in a copy of your 1.14 game and run d2.exe -w.",
+  "Start a single player game and hit a monster."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Game/Player/Player.cpp b/Source/D2Game/Player/Player.cpp\nindex 8493305..d0e0e2e 100644\n--- a/Source/D2Game/Player/Player.cpp\n+++ b/Source/D2Game/Player/Player.cpp\n@@ -50,7 +50,7 @@ typedef void (__fastcall *fpSUnitIterateCallback)(::SGAMEDATA * pGame, ::UNIT *\n #endif\n \n // also labelled: nCOMMAND_playersX\n-static int32_t PlayerCountOverride = 0; D2_STATIC_GUARD(PlayerCountOverride, \"PlayerCountOverride\");\n+static int32_t PlayerCountOverride = 8; D2_STATIC_GUARD(PlayerCountOverride, \"PlayerCountOverride\");\n \n namespace D2Game::PLAYER::Player {\n \n",
+ "status": "Built from the source, not tried in the game",
+ "note": "Type /players 1 in the game to go back to normal. Any number from 1 to 8 works in the code.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8. Other versions need their own patch."
+ },
+ "credit": {
+  "text": "After an idea in devurandom's BaseMod",
+  "url": "https://d2mods.info/forum/viewtopic.php?p=495232#p495232"
+ }
+}

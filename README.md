@@ -9,7 +9,7 @@ Small, separate mods, from changing one cell to patching the engine. Each has it
 
 ## Use an example
 
-Work on a copy of your game. Put the `.txt` tables in `data\global\excel` and start the game with `-direct -txt`. Most table edits are for 1.10 to 1.14. Code patches are for the 1.06b source in [d2hausos](https://github.com/seperaGG/d2hausos).
+Work on a copy of your game. Put the `.txt` tables in `data\global\excel` and start the game with `-direct -txt`. Most table edits are for 1.10 to 1.14. Code patches are for the 1.06b source in [d2hausos](https://github.com/seperaGG/d2hausos) or the 1.14d source in [Redivivus](https://github.com/jaenster/redivivus).
 
 Check `versions.tested_in_game` first. If it is empty, nobody has tried that example in the game yet.
 
