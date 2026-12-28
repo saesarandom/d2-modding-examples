@@ -1,0 +1,141 @@
+{
+ "id": "stacking-curses",
+ "title": "Curses that stack",
+ "effect": "A new curse no longer removes the old one. A monster can have Amplify Damage, Decrepify, Life Tap and the others all at once.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 2,
+  "effect": 4,
+  "reach": 3,
+  "risk": 2
+ },
+ "steps": [
+  "Empty the curse column for the nine Necromancer curses in States.txt.",
+  "Cast Amplify Damage and then Decrepify on the same monster. Both work at the same time."
+ ],
+ "tables": [
+  {
+   "file": "States",
+   "key": "state",
+   "row": "amplifydamage",
+   "set": [
+    [
+     "curse",
+     "1",
+     ""
+    ]
+   ]
+  },
+  {
+   "file": "States",
+   "key": "state",
+   "row": "dimvision",
+   "set": [
+    [
+     "curse",
+     "1",
+     ""
+    ]
+   ]
+  },
+  {
+   "file": "States",
+   "key": "state",
+   "row": "weaken",
+   "set": [
+    [
+     "curse",
+     "1",
+     ""
+    ]
+   ]
+  },
+  {
+   "file": "States",
+   "key": "state",
+   "row": "ironmaiden",
+   "set": [
+    [
+     "curse",
+     "1",
+     ""
+    ]
+   ]
+  },
+  {
+   "file": "States",
+   "key": "state",
+   "row": "terror",
+   "set": [
+    [
+     "curse",
+     "1",
+     ""
+    ]
+   ]
+  },
+  {
+   "file": "States",
+   "key": "state",
+   "row": "confuse",
+   "set": [
+    [
+     "curse",
+     "1",
+     ""
+    ]
+   ]
+  },
+  {
+   "file": "States",
+   "key": "state",
+   "row": "lifetap",
+   "set": [
+    [
+     "curse",
+     "1",
+     ""
+    ]
+   ]
+  },
+  {
+   "file": "States",
+   "key": "state",
+   "row": "decrepify",
+   "set": [
+    [
+     "curse",
+     "1",
+     ""
+    ]
+   ]
+  },
+  {
+   "file": "States",
+   "key": "state",
+   "row": "lowerresist",
+   "set": [
+    [
+     "curse",
+     "1",
+     ""
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "The same curse cast twice still counts once and only restarts its time. Monsters’ curses stack on you as well. The game no longer sees these as curses, so curse resistance and the Cleansing aura don’t shorten them. Dim Vision, Terror and Confuse all steer the monster, so the last one wins.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "The rule was read in the 1.14d source."
+ }
+}
