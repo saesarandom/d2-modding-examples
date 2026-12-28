@@ -1,0 +1,29 @@
+{
+ "id": "max-resist-99",
+ "title": "Maximum resistances up to 99%",
+ "effect": "Fire, cold, lightning, poison and magic resistance can reach 99% with enough maximum resistance on items, not only 95%.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 3,
+  "work": 2,
+  "effect": 3,
+  "reach": 3,
+  "risk": 2
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as max-resist-99.patch in that folder and run: git apply max-resist-99.patch",
+  "Build it as docs/building.md says and put build/d2.exe next to Game.exe in a copy of your 1.14 game.",
+  "Run d2.exe -w with a character who has at least +24% to a maximum resistance and look at the character screen."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Client/UI/Inv.cpp b/Source/D2Client/UI/Inv.cpp\nindex e12e3b4..099bc75 100644\n--- a/Source/D2Client/UI/Inv.cpp\n+++ b/Source/D2Client/UI/Inv.cpp\n@@ -5602,7 +5602,7 @@ static void sDrawHirelingStats(::UNIT * pUnit) {\n             }\n           }\n \n-          nMaxResist = min(nMaxResist + 75, 95);\n+          nMaxResist = min(nMaxResist + 75, 99);\n           nValue = min(max(nValue, -100), nMaxResist);\n           if (nValue >= nMaxResist) {\n             nValue = nMaxResist;\ndiff --git a/Source/D2Client/UI/char.cpp b/Source/D2Client/UI/char.cpp\nindex fa24afc..fe4a936 100644\n--- a/Source/D2Client/UI/char.cpp\n+++ b/Source/D2Client/UI/char.cpp\n@@ -1249,7 +1249,7 @@ void __stdcall DrawStatWindowI() {\n           }\n \n           nMaxResist += 75;\n-          nMaxResist = min(nMaxResist, 95);\n+          nMaxResist = min(nMaxResist, 99);\n           nValue = min(max(nValue, -100), nMaxResist);\n           if (nValue >= nMaxResist && nColor != 3) {\n             nColor = 4;\ndiff --git a/Source/D2Game/Unit/SUnitDmg.cpp b/Source/D2Game/Unit/SUnitDmg.cpp\nindex dd47fbf..5085ebd 100644\n--- a/Source/D2Game/Unit/SUnitDmg.cpp\n+++ b/Source/D2Game/Unit/SUnitDmg.cpp\n@@ -895,8 +895,8 @@ static int32_t sDamageCalcResistance(D2ResistTableEntry * pEntry, D2DamageContex\n         nMaxResist = 50;\n       }\n \n-      if (nMaxResist >= 95) {\n-        nMaxResist = 95;\n+      if (nMaxResist >= 99) {\n+        nMaxResist = 99;\n       }\n \n       // min(max(nResist, -100), nMaxResist) as a macro pair expands it: the clamp is evaluated twice.\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "The normal maximum is still 75%, so 99% needs +24% from items or skills. At 99% a hit does a fifth of what it does at 95%. The first two changes are only the numbers on the mercenary and character screens, the third is the damage. It changes a line next to the one in damage-reduction-75, so to use both, make the second change by hand.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8. Other versions need their own patch."
+ }
+}
