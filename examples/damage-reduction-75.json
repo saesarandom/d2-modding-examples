@@ -1,0 +1,29 @@
+{
+ "id": "damage-reduction-75",
+ "title": "Damage reduction up to 75%",
+ "effect": "Physical damage reduced by % works up to 75% on a player, not only 50%.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 3,
+  "work": 2,
+  "effect": 3,
+  "reach": 3,
+  "risk": 2
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as damage-reduction-75.patch in that folder and run: git apply damage-reduction-75.patch",
+  "Build it as docs/building.md says and put build/d2.exe next to Game.exe in a copy of your 1.14 game.",
+  "Run d2.exe -w and let a monster hit a character who has more than 50% damage reduction."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Game/Unit/SUnitDmg.cpp b/Source/D2Game/Unit/SUnitDmg.cpp\nindex 5a5fd81..bb2e757 100644\n--- a/Source/D2Game/Unit/SUnitDmg.cpp\n+++ b/Source/D2Game/Unit/SUnitDmg.cpp\n@@ -892,7 +892,7 @@ static int32_t sDamageCalcResistance(D2ResistTableEntry * pEntry, D2DamageContex\n       if (eMaxResistStat != ~STATS_STRENGTH) {\n         nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pCtx->pDefender, eMaxResistStat, 0) + 75;\n       } else if (pEntry->eResistStat == STATS_DAMAGERESIST) {\n-        nMaxResist = 50;\n+        nMaxResist = 75; // was 50\n       }\n \n       if (nMaxResist >= 95) {\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "At 75% a hit does half as much as at 50%. The game has a second limit of 95% for every resistance, so don't expect more than that from a higher number.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8. Other versions need their own patch."
+ }
+}
