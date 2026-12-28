@@ -1,0 +1,107 @@
+{
+ "id": "physical-pierce",
+ "title": "Physical damage pierce",
+ "effect": "A new item bonus lowers the enemy's physical resistance by a percentage when you hit it. Rixot's Keen gets 20% instead of its light.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 4,
+  "work": 2,
+  "effect": 4,
+  "reach": 4,
+  "risk": 2
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as physical-pierce.patch in that folder and run: git apply physical-pierce.patch",
+  "Build it as docs/building.md says and put build/d2.exe next to Game.exe in a copy of your 1.14 game.",
+  "Copy the passive_fire_pierce row to the end of ItemStatCost.txt and the pierce-fire row to the end of Properties.txt. Change the copies as below.",
+  "Give pierce-phys to Rixot's Keen in UniqueItems.txt.",
+  "Start the game with d2.exe -w -direct -txt and hit a Ghost with the sword."
+ ],
+ "tables": [
+  {
+   "file": "ItemStatCost",
+   "key": "Stat",
+   "row": "passive_phys_pierce",
+   "new": true,
+   "copy": "passive_fire_pierce",
+   "set": [
+    [
+     "ID",
+     "333",
+     "359"
+    ],
+    [
+     "descpriority",
+     "88",
+     ""
+    ],
+    [
+     "descfunc",
+     "20",
+     ""
+    ],
+    [
+     "descval",
+     "1",
+     ""
+    ],
+    [
+     "descstrpos",
+     "Moditemenresfiresk",
+     ""
+    ],
+    [
+     "descstrneg",
+     "Moditemenresfiresk",
+     ""
+    ]
+   ]
+  },
+  {
+   "file": "Properties",
+   "key": "code",
+   "row": "pierce-phys",
+   "new": true,
+   "copy": "pierce-fire",
+   "set": [
+    [
+     "stat1",
+     "passive_fire_pierce",
+     "passive_phys_pierce"
+    ]
+   ]
+  },
+  {
+   "file": "UniqueItems",
+   "key": "index",
+   "row": "Rixots Keen",
+   "set": [
+    [
+     "prop3",
+     "light",
+     "pierce-phys"
+    ],
+    [
+     "min3",
+     "2",
+     "20"
+    ],
+    [
+     "max3",
+     "2",
+     "20"
+    ]
+   ]
+  }
+ ],
+ "code": "diff --git a/Source/D2Game/Unit/SUnitDmg.cpp b/Source/D2Game/Unit/SUnitDmg.cpp\nindex dd47fbf..568307a 100644\n--- a/Source/D2Game/Unit/SUnitDmg.cpp\n+++ b/Source/D2Game/Unit/SUnitDmg.cpp\n@@ -1094,7 +1094,7 @@ void __fastcall DamageApplyDefensiveReduction(::SGAMEDATA * pGame, ::UNIT * pUni\n         /* .nDamageFieldOffset = */ 0x8,\n         /* .eResistStat = */ STATS_DAMAGERESIST,\n         /* .eMaxResistStat = */ (eD2UnitStat)STATS_NONE,\n-        /* .ePierceStat = */ (eD2UnitStat)STATS_NONE,\n+        /* .ePierceStat = */ (eD2UnitStat)359, // passive_phys_pierce\n         /* .eAbsorbPctStat = */ (eD2UnitStat)STATS_NONE,\n         /* .eAbsorbFlatStat = */ (eD2UnitStat)STATS_NONE,\n         /* .nDisplayIndex = */ 0x1,\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "It works like the game's fire pierce: monsters immune to physical damage stay immune, and resistance can go down to -100%, so an enemy with none takes 20% more. The item doesn't show the bonus, because the game has no text for it. Add “to Enemy Physical Resistance” to a .tbl file and fill in the desc columns like the fire row to show it. The number 359 in the code must match ID in the table, so change both if you already use it.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The tables were checked against 1.14b. The patch fits the Redivivus source at commit 195cba8, other versions need their own."
+ }
+}
