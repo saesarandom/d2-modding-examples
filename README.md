@@ -21,7 +21,7 @@ Check `versions.tested_in_game` first. If it is empty, nobody has tried that exa
 
 ## Add an example
 
-Copy a file in `examples/`, name it after its `id`, and run `check.py`. In `tables`, each `set` entry is column, old value, new value. For a row that starts as a copy of another one, `copy` names that row and the old values are its own. When several rows share the same `key`, `where` lists more columns that pick the right one. If the idea comes from someone else, name them and link the source in `credit`.
+Copy a file in `examples/`, name it after its `id`, and run `check.py`. In `tables`, each `set` entry is column, old value, new value. For a row that starts as a copy of another one, `copy` names that row and the old values are its own. When several rows share the same `key`, `where` lists more columns that pick the right one. A bigger example can have a `guide`, a list of headings and texts that explain how it works. If the idea comes from someone else, name them and link the source in `credit`.
 
 ## Credits
 
