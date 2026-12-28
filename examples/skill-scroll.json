@@ -1,0 +1,101 @@
+{
+ "id": "skill-scroll",
+ "title": "Make a scroll that casts a skill",
+ "effect": "Akara sells a red scroll. Right-click it and your character casts Fire Ball.",
+ "how": "Tables",
+ "scores": {
+  "skill": 2,
+  "work": 2,
+  "effect": 4,
+  "reach": 2,
+  "risk": 2
+ },
+ "steps": [
+  "Copy the Antidote Potion row to the end of Misc.txt and change the copy as below.",
+  "Buy the scroll from Akara, leave town and right-click it with the mouse over a monster."
+ ],
+ "tables": [
+  {
+   "file": "Misc",
+   "key": "code",
+   "row": "@ss",
+   "new": true,
+   "copy": "yps",
+   "set": [
+    [
+     "name",
+     "Antidote Potion",
+     "Skill Scroll"
+    ],
+    [
+     "*name",
+     "Antidote Potion",
+     "Skill Scroll"
+    ],
+    [
+     "version",
+     "0",
+     "100"
+    ],
+    [
+     "alternategfx",
+     "yps",
+     "@ss"
+    ],
+    [
+     "namestr",
+     "yps",
+     "skillname47"
+    ],
+    [
+     "flippyfile",
+     "flpnps",
+     "flprsc"
+    ],
+    [
+     "invfile",
+     "invnps",
+     "invrsc"
+    ],
+    [
+     "dropsound",
+     "item_potion",
+     "item_scroll"
+    ],
+    [
+     "usesound",
+     "item_potion_drink",
+     "item_scroll"
+    ],
+    [
+     "belt",
+     "1",
+     "0"
+    ],
+    [
+     "pSpell",
+     "6",
+     "10"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "pSpell 10 always casts Fire Ball at level 1, so a mod can have only one such scroll without a code change. What Fire Ball does can be changed in Skills.txt. The name comes from the game’s own text for Fire Ball.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "Table edits only."
+ },
+ "credit": {
+  "text": "Based on “Skill Scrolls” by kidpaddle94 (whist), 2010",
+  "url": "https://diablo2.org/kb/tutorials-item-mechanics/skill-scrolls"
+ }
+}

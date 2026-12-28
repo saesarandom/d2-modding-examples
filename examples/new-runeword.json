@@ -104,16 +104,19 @@
   }
  ],
  "code": "",
- "status": "Not tried in the game yet",
+ "status": "Works in the 1.14b game",
  "note": "No other runeword uses Ral and Ort alone. Diablo II: Resurrected still has the name Thunder. If your version shows no name, add Runeword145 to patchstring.tbl.",
  "versions": {
   "for": "1.10 to 1.14",
   "values_match": [
    "1.10",
    "1.11b",
-   "1.13c"
+   "1.13c",
+   "1.14b"
   ],
-  "tested_in_game": [],
+  "tested_in_game": [
+   "1.14b"
+  ],
   "note": "1.09d has the same empty row. Whether it knows the same bonuses wasn’t checked."
  }
 }

@@ -1,0 +1,417 @@
+{
+ "id": "stationary-avatar",
+ "title": "Make an avatar that casts Frost Novas",
+ "effect": "A still figure of the Summoner appears and sends out Frost Novas for 8 seconds.",
+ "how": "Tables",
+ "scores": {
+  "skill": 4,
+  "work": 4,
+  "effect": 5,
+  "reach": 2,
+  "risk": 3
+ },
+ "steps": [
+  "Extract data\\global\\monsters\\SU\\TR\\SUTRLITSCHTH.dcc from d2data.mpq and save it as data\\global\\missiles\\statavatar.dcc.",
+  "Add the three rows below to Missiles.txt.",
+  "Copy the Meteor row to the end of Skills.txt and change the copy as below.",
+  "Put the skill in the Sorceress’s first empty skill column in CharStats.txt, then pick it on the skill button."
+ ],
+ "tables": [
+  {
+   "file": "Missiles",
+   "key": "Missile",
+   "row": "statavatar",
+   "new": true,
+   "copy": "frozenorb",
+   "set": [
+    [
+     "Id",
+     "260",
+     "684"
+    ],
+    [
+     "pCltHitFunc",
+     "30",
+     ""
+    ],
+    [
+     "pSrvHitFunc",
+     "29",
+     ""
+    ],
+    [
+     "Param1",
+     "1",
+     "12"
+    ],
+    [
+     "Param2",
+     "19",
+     "1"
+    ],
+    [
+     "CltParam1",
+     "1",
+     "12"
+    ],
+    [
+     "CltParam2",
+     "19",
+     "1"
+    ],
+    [
+     "sHitPar1",
+     "4",
+     ""
+    ],
+    [
+     "cHitPar1",
+     "4",
+     ""
+    ],
+    [
+     "Vel",
+     "10",
+     ""
+    ],
+    [
+     "MaxVel",
+     "10",
+     ""
+    ],
+    [
+     "Range",
+     "30",
+     "200"
+    ],
+    [
+     "CelFile",
+     "IceOrb",
+     "statavatar"
+    ],
+    [
+     "AnimLen",
+     "16",
+     "11"
+    ],
+    [
+     "Pierce",
+     "",
+     "1"
+    ],
+    [
+     "NumDirections",
+     "1",
+     "16"
+    ],
+    [
+     "TravelSound",
+     "",
+     "monster_summoner_taunt_1"
+    ],
+    [
+     "ExplosionMissile",
+     "",
+     "freezingarrowexp1"
+    ],
+    [
+     "SubMissile1",
+     "frozenorbbolt",
+     "avatardelay"
+    ],
+    [
+     "HitSubMissile1",
+     "frozenorbnova",
+     ""
+    ],
+    [
+     "CltSubMissile1",
+     "frozenorbbolt",
+     "avatardelay"
+    ],
+    [
+     "CltHitSubMissile1",
+     "frozenorbnova",
+     ""
+    ]
+   ]
+  },
+  {
+   "file": "Missiles",
+   "key": "Missile",
+   "row": "avatardelay",
+   "new": true,
+   "copy": "glacialspike",
+   "set": [
+    [
+     "Id",
+     "96",
+     "685"
+    ],
+    [
+     "pCltHitFunc",
+     "14",
+     "30"
+    ],
+    [
+     "pSrvHitFunc",
+     "13",
+     "29"
+    ],
+    [
+     "sHitPar1",
+     "0",
+     "1"
+    ],
+    [
+     "cHitPar1",
+     "",
+     "1"
+    ],
+    [
+     "Vel",
+     "16",
+     ""
+    ],
+    [
+     "MaxVel",
+     "16",
+     ""
+    ],
+    [
+     "Range",
+     "40",
+     "5"
+    ],
+    [
+     "LoopAnim",
+     "1",
+     "2"
+    ],
+    [
+     "CelFile",
+     "GlacialSpike",
+     "null"
+    ],
+    [
+     "AnimLen",
+     "6",
+     "1"
+    ],
+    [
+     "AlwaysExplode",
+     "",
+     "1"
+    ],
+    [
+     "Skill",
+     "Glacial Spike",
+     ""
+    ],
+    [
+     "ResultFlags",
+     "5",
+     "4"
+    ],
+    [
+     "HitFlags",
+     "2",
+     ""
+    ],
+    [
+     "EType",
+     "frze",
+     ""
+    ],
+    [
+     "HitClass",
+     "",
+     "64"
+    ],
+    [
+     "TravelSound",
+     "sorceress_glacialspike_1",
+     "monster_cast_cold"
+    ],
+    [
+     "HitSound",
+     "sorceress_iceblast_impact_1",
+     ""
+    ],
+    [
+     "HitSubMissile1",
+     "",
+     "avatarnova"
+    ],
+    [
+     "CltHitSubMissile1",
+     "freezingarrowexp1",
+     "avatarnova"
+    ],
+    [
+     "CltHitSubMissile2",
+     "freezingarrowexp2",
+     ""
+    ]
+   ]
+  },
+  {
+   "file": "Missiles",
+   "key": "Missile",
+   "row": "avatarnova",
+   "new": true,
+   "copy": "frostnova",
+   "set": [
+    [
+     "Id",
+     "119",
+     "686"
+    ],
+    [
+     "Skill",
+     "Frost Nova",
+     "Stationary Avatar"
+    ]
+   ]
+  },
+  {
+   "file": "Skills",
+   "key": "skill",
+   "row": "Stationary Avatar",
+   "new": true,
+   "copy": "Meteor",
+   "set": [
+    [
+     "Id",
+     "56",
+     "357"
+    ],
+    [
+     "skilldesc",
+     "meteor",
+     "frost nova"
+    ],
+    [
+     "srvmissilea",
+     "meteorcenter",
+     "statavatar"
+    ],
+    [
+     "srvmissileb",
+     "meteorcenter",
+     "statavatar"
+    ],
+    [
+     "srvmissilec",
+     "meteorcenter",
+     "statavatar"
+    ],
+    [
+     "stsound",
+     "sorceress_cast_fire",
+     "sorceress_cast_cold"
+    ],
+    [
+     "dosound",
+     "sorceress_meteor",
+     ""
+    ],
+    [
+     "castoverlay",
+     "fire_cast_2",
+     "ice_cast_1"
+    ],
+    [
+     "cltmissilea",
+     "meteorcenter",
+     "statavatar"
+    ],
+    [
+     "ItemCastSound",
+     "sorceress_cast_fire",
+     "sorceress_cast_cold"
+    ],
+    [
+     "ItemCastOverlay",
+     "fire_cast_2",
+     "ice_cast_1"
+    ],
+    [
+     "reqlevel",
+     "24",
+     "1"
+    ],
+    [
+     "reqskill1",
+     "Fire Ball",
+     ""
+    ],
+    [
+     "reqskill2",
+     "Fire Wall",
+     ""
+    ],
+    [
+     "delay",
+     "30",
+     "200"
+    ],
+    [
+     "Param1",
+     "6",
+     "0"
+    ],
+    [
+     "Param3",
+     "30",
+     "0"
+    ],
+    [
+     "Param4",
+     "15",
+     "0"
+    ],
+    [
+     "EType",
+     "fire",
+     "cold"
+    ],
+    [
+     "EDmgSymPerCalc",
+     "(skill('Fire Bolt'.blvl)+skill('Fire Ball'.blvl))*par8",
+     ""
+    ]
+   ]
+  },
+  {
+   "file": "CharStats",
+   "key": "class",
+   "row": "Sorceress",
+   "set": [
+    [
+     "Skill 8",
+     "",
+     "Stationary Avatar"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "The author credits Brother Laz’s Median mod for the idea. The CharStats step and the borrowed Frost Nova description are our own shortcut to try it without editing the skill tree. Id must be the next free number at the end of the table, and it can differ in other versions or mods.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "684 to 686 and 357 are the next free numbers from 1.10 to 1.14b."
+ },
+ "credit": {
+  "text": "Based on “A stationary avatar” by kidpaddle94 (whist), 2010, after an idea by Brother Laz",
+  "url": "https://diablo2.org/kb/tutorials-skill-mechanics/a-stationary-avatar"
+ }
+}

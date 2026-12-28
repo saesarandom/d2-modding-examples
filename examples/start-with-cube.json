@@ -1,0 +1,56 @@
+{
+ "id": "start-with-cube",
+ "title": "Start the game with the Horadric Cube",
+ "effect": "A new Paladin has the Horadric Cube in the inventory from the first minute.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 3,
+  "reach": 2,
+  "risk": 1
+ },
+ "steps": [
+  "Change two cells in the Paladin row of CharStats.txt.",
+  "Make a new Paladin and look in the inventory."
+ ],
+ "tables": [
+  {
+   "file": "CharStats",
+   "key": "class",
+   "row": "Paladin",
+   "set": [
+    [
+     "item6",
+     "0",
+     "box"
+    ],
+    [
+     "item6count",
+     "0",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Works in the 1.14b game",
+ "note": "Only new characters get it. Give the other classes the same two cells. Any item code from Misc.txt, Weapons.txt or Armor.txt works the same way.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [
+   "1.14b"
+  ],
+  "note": "Table edit only."
+ },
+ "credit": {
+  "text": "Based on an idea in Whist Mod by kidpaddle94 (whist), 2011",
+  "url": "https://d2mods.info/forum/viewtopic.php?t=58852"
+ }
+}

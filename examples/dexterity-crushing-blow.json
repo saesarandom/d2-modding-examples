@@ -1,0 +1,129 @@
+{
+ "id": "dexterity-crushing-blow",
+ "title": "Give a class a bonus from its stats",
+ "effect": "The Amazon gets 1% Crushing Blow for every 50 Dexterity.",
+ "how": "Tables",
+ "scores": {
+  "skill": 3,
+  "work": 2,
+  "effect": 3,
+  "reach": 2,
+  "risk": 2
+ },
+ "steps": [
+  "Copy the Avoid row to the end of Skills.txt and change the copy as below.",
+  "Copy the firemastery row to the end of States.txt and change the copy as below.",
+  "Put the new skill in the Amazon’s first empty skill column in CharStats.txt.",
+  "A new Amazon must save, exit and come back once before the bonus works."
+ ],
+ "tables": [
+  {
+   "file": "Skills",
+   "key": "skill",
+   "row": "Innate Passive",
+   "new": true,
+   "copy": "Avoid",
+   "set": [
+    [
+     "Id",
+     "18",
+     "357"
+    ],
+    [
+     "charclass",
+     "ama",
+     ""
+    ],
+    [
+     "skilldesc",
+     "avoid",
+     ""
+    ],
+    [
+     "passivestate",
+     "avoid",
+     "innatepassive"
+    ],
+    [
+     "passivestat1",
+     "passive_avoid",
+     "item_crushingblow"
+    ],
+    [
+     "passivecalc1",
+     "dm12",
+     "stat('dexterity'.accr)/50"
+    ],
+    [
+     "reqlevel",
+     "12",
+     "1"
+    ],
+    [
+     "maxlvl",
+     "20",
+     "99"
+    ],
+    [
+     "reqskill1",
+     "Dodge",
+     ""
+    ],
+    [
+     "Param1",
+     "15",
+     "0"
+    ],
+    [
+     "Param2",
+     "75",
+     "0"
+    ]
+   ]
+  },
+  {
+   "file": "States",
+   "key": "state",
+   "row": "innatepassive",
+   "new": true,
+   "copy": "firemastery",
+   "set": [
+    [
+     "id",
+     "71",
+     "185"
+    ]
+   ]
+  },
+  {
+   "file": "CharStats",
+   "key": "class",
+   "row": "Amazon",
+   "set": [
+    [
+     "Skill 8",
+     "",
+     "Innate Passive"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "Use .base instead of .accr to leave out Dexterity from items. Id must be the next free number at the end of the table, and it can differ in other versions or mods.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "357 and 185 are the next free numbers in 1.11b to 1.14b. In 1.10 the next free state is 184."
+ },
+ "credit": {
+  "text": "Based on “Stat bonus based on character attributes” by kidpaddle94 (whist), 2010",
+  "url": "https://diablo2.org/kb/tutorials-skill-mechanics/stat-bonus-based-on-character-attributes"
+ }
+}

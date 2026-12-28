@@ -29,7 +29,7 @@
   }
  ],
  "code": "",
- "status": "Not tried in the game yet",
+ "status": "Works in the 1.14b game",
  "note": "The number is in game frames, 25 a second. The +2 to skills itself is in the game’s code, not in this table.",
  "versions": {
   "for": "1.10 to 1.14",
@@ -37,9 +37,12 @@
    "1.09d",
    "1.10",
    "1.11b",
-   "1.13c"
+   "1.13c",
+   "1.14b"
   ],
-  "tested_in_game": [],
+  "tested_in_game": [
+   "1.14b"
+  ],
   "note": "1.09d has the same cells with the same values, so it may work there too."
  }
 }

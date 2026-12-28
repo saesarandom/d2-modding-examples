@@ -1,0 +1,59 @@
+{
+ "id": "gem-bonus",
+ "title": "Give a gem a new bonus",
+ "effect": "A Chipped Ruby in a helm adds 20% Faster Run/Walk on top of its 10 life.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 2,
+  "reach": 2,
+  "risk": 1
+ },
+ "steps": [
+  "Fill in the second helm bonus of Chipped Ruby in Gems.txt.",
+  "Put a Chipped Ruby in a helm with a socket."
+ ],
+ "tables": [
+  {
+   "file": "Gems",
+   "key": "name",
+   "row": "Chipped Ruby",
+   "set": [
+    [
+     "helmMod2Code",
+     "",
+     "move2"
+    ],
+    [
+     "helmMod2Min",
+     "0",
+     "20"
+    ],
+    [
+     "helmMod2Max",
+     "0",
+     "20"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "Weapons and shields have their own columns in the same row. Any code from Properties.txt works.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "Table edit only."
+ },
+ "credit": {
+  "text": "Based on an idea in Whist Mod by kidpaddle94 (whist), 2011",
+  "url": "https://d2mods.info/forum/viewtopic.php?t=58852"
+ }
+}

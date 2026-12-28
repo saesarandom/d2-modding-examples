@@ -1,0 +1,115 @@
+{
+ "id": "monster-scroll",
+ "title": "Make a scroll that summons a monster",
+ "effect": "The skill scroll calls up Diablo instead of a fireball.",
+ "how": "Tables",
+ "scores": {
+  "skill": 3,
+  "work": 2,
+  "effect": 5,
+  "reach": 2,
+  "risk": 3
+ },
+ "steps": [
+  "Do “Make a scroll that casts a skill” first.",
+  "Copy the firebolt row to the end of Missiles.txt and change the copy as below.",
+  "Change the Fire Ball row of Skills.txt.",
+  "Leave town, stand back and use the scroll."
+ ],
+ "tables": [
+  {
+   "file": "Missiles",
+   "key": "Missile",
+   "row": "monster_spawning",
+   "new": true,
+   "copy": "firebolt",
+   "set": [
+    [
+     "Id",
+     "58",
+     "684"
+    ],
+    [
+     "pSrvHitFunc",
+     "",
+     "6"
+    ],
+    [
+     "sHitPar1",
+     "",
+     "243"
+    ],
+    [
+     "sHitPar2",
+     "",
+     "1"
+    ],
+    [
+     "Range",
+     "50",
+     "5"
+    ],
+    [
+     "CelFile",
+     "Firebolt",
+     "null"
+    ],
+    [
+     "AnimLen",
+     "5",
+     "1"
+    ],
+    [
+     "AlwaysExplode",
+     "",
+     "1"
+    ],
+    [
+     "Skill",
+     "Fire Bolt",
+     ""
+    ]
+   ]
+  },
+  {
+   "file": "Skills",
+   "key": "skill",
+   "row": "Fire Ball",
+   "set": [
+    [
+     "srvmissile",
+     "fireball",
+     "monster_spawning"
+    ],
+    [
+     "cltmissile",
+     "fireball",
+     "monster_spawning"
+    ],
+    [
+     "reqskill1",
+     "Fire Bolt",
+     ""
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "sHitPar1 is the monster’s hcIdx number in MonStats.txt, and 243 is Diablo. The Sorceress’s own Fire Ball summons him too. Id must be the next free number at the end of the table, and it can differ in other versions or mods.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "684 is the next free missile number from 1.10 to 1.14b."
+ },
+ "credit": {
+  "text": "Based on “Skill Scrolls” by kidpaddle94 (whist), 2010",
+  "url": "https://diablo2.org/kb/tutorials-item-mechanics/skill-scrolls"
+ }
+}

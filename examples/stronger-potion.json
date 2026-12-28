@@ -1,0 +1,59 @@
+{
+ "id": "stronger-potion",
+ "title": "Make a healing potion stronger and faster",
+ "effect": "A Minor Healing Potion restores 100 base life in 4 seconds instead of 30 in 8 seconds.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 2,
+  "reach": 3,
+  "risk": 1
+ },
+ "steps": [
+  "Change three cells in the hp1 row of Misc.txt.",
+  "Drink one when you are hurt."
+ ],
+ "tables": [
+  {
+   "file": "Misc",
+   "key": "code",
+   "row": "hp1",
+   "set": [
+    [
+     "len",
+     "192",
+     "100"
+    ],
+    [
+     "calc1",
+     "30",
+     "100"
+    ],
+    [
+     "spelldesccalc",
+     "30",
+     "100"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "calc1 is the life, len is the time in frames, 25 a second, and spelldesccalc is the number in the item’s text. Classes and Vitality still raise the real amount.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "Table edit only."
+ },
+ "credit": {
+  "text": "Based on an idea in Whist Mod by kidpaddle94 (whist), 2011",
+  "url": "https://d2mods.info/forum/viewtopic.php?t=58852"
+ }
+}

@@ -34,7 +34,7 @@
   }
  ],
  "code": "",
- "status": "Not tried in the game yet",
+ "status": "Works in the 1.14b game",
  "note": "Any name from the first column of MonSounds.txt fits. UMonSound is the voice of champions and uniques.",
  "versions": {
   "for": "1.10 to 1.14",
@@ -44,7 +44,9 @@
    "1.13c",
    "1.14b"
   ],
-  "tested_in_game": [],
+  "tested_in_game": [
+   "1.14b"
+  ],
   "note": "Versions before 1.10 lay these tables out differently, so the steps change there."
  }
 }

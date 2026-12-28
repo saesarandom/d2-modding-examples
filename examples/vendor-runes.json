@@ -51,7 +51,7 @@
   }
  ],
  "code": "",
- "status": "Not tried in the game yet",
+ "status": "Works in the 1.14b game",
  "note": "Every vendor has its own Min and Max columns. Vendors on Normal in Act 1 only sell items up to level 12, so Tir and higher runes won’t show up there.",
  "versions": {
   "for": "1.10 to 1.14",
@@ -59,9 +59,12 @@
    "1.09d",
    "1.10",
    "1.11b",
-   "1.13c"
+   "1.13c",
+   "1.14b"
   ],
-  "tested_in_game": [],
+  "tested_in_game": [
+   "1.14b"
+  ],
   "note": "1.09d has the same cells with the same values, so it may work there too."
  }
 }

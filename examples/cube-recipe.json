@@ -62,7 +62,8 @@
   "values_match": [
    "1.10",
    "1.11b",
-   "1.13c"
+   "1.13c",
+   "1.14b"
   ],
   "tested_in_game": [],
   "note": "1.09d has the same kind of table. Whether this recipe works there wasn’t checked."

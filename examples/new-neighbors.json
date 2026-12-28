@@ -1,0 +1,54 @@
+{
+ "id": "new-neighbors",
+ "title": "Change which monsters live in an area",
+ "effect": "Skeletons walk the Blood Moor on Normal instead of Zombies.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 3,
+  "reach": 2,
+  "risk": 2
+ },
+ "steps": [
+  "Change two cells in the Blood Moor row of Levels.txt.",
+  "Start a new game and walk into the Blood Moor."
+ ],
+ "tables": [
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 1 - Wilderness 1",
+   "set": [
+    [
+     "mon1",
+     "zombie1",
+     "skeleton1"
+    ],
+    [
+     "umon1",
+     "zombie1",
+     "skeleton1"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "umon1 is for champions and uniques. The nmon columns are for Nightmare and Hell. Names come from MonStats.txt. On Normal, monsters keep their own level, so pick weak ones.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "Table edit only."
+ },
+ "credit": {
+  "text": "Based on an idea in Whist Mod by kidpaddle94 (whist), 2011",
+  "url": "https://d2mods.info/forum/viewtopic.php?t=58852"
+ }
+}

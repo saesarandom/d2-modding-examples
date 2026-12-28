@@ -1,0 +1,100 @@
+{
+ "id": "cow-portal-scroll",
+ "title": "Make a scroll that opens a portal",
+ "effect": "The skill scroll opens a red portal to the Secret Cow Level.",
+ "how": "Tables",
+ "scores": {
+  "skill": 3,
+  "work": 2,
+  "effect": 4,
+  "reach": 2,
+  "risk": 3
+ },
+ "steps": [
+  "Do “Make a scroll that casts a skill” first.",
+  "Copy the cairnstones row to the end of Missiles.txt and change the copy as below.",
+  "Change the Fire Ball row of Skills.txt.",
+  "Use the scroll outside town in Act 1."
+ ],
+ "tables": [
+  {
+   "file": "Missiles",
+   "key": "Missile",
+   "row": "new_portal",
+   "new": true,
+   "copy": "cairnstones",
+   "set": [
+    [
+     "Id",
+     "288",
+     "684"
+    ],
+    [
+     "Param4",
+     "38",
+     "39"
+    ],
+    [
+     "Range",
+     "300",
+     "25"
+    ],
+    [
+     "SubMissile1",
+     "cairnstonessky",
+     ""
+    ],
+    [
+     "CltSubMissile1",
+     "cairn stones bolt",
+     ""
+    ],
+    [
+     "CltSubMissile2",
+     "cairnstonesground",
+     ""
+    ]
+   ]
+  },
+  {
+   "file": "Skills",
+   "key": "skill",
+   "row": "Fire Ball",
+   "set": [
+    [
+     "srvmissile",
+     "fireball",
+     "new_portal"
+    ],
+    [
+     "cltmissile",
+     "fireball",
+     "new_portal"
+    ],
+    [
+     "reqskill1",
+     "Fire Bolt",
+     ""
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "Param4 is the level number from Levels.txt. The author had crashes with levels outside Act 1. The portal says “No Level Name” until you change strLevelLoadFailed in string.tbl. Use this or the monster scroll, not both. Id must be the next free number at the end of the table, and it can differ in other versions or mods.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "684 is the next free missile number from 1.10 to 1.14b."
+ },
+ "credit": {
+  "text": "Based on “Skill Scrolls” by kidpaddle94 (whist), 2010",
+  "url": "https://diablo2.org/kb/tutorials-item-mechanics/skill-scrolls"
+ }
+}

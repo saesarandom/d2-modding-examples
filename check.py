@@ -25,6 +25,9 @@ for x in examples:
         head, rows = load(t['file'])
         hit = [r for r in rows if r[head.index(t['key'])] == t['row']]
         if len(hit) != (0 if t.get('new') else 1): fail(x['id'], t['file'], t['row'], 'rows found:', len(hit))
+        if t.get('copy'):
+            hit = [r for r in rows if r[head.index(t['key'])] == t['copy']]
+            if len(hit) != 1: fail(x['id'], t['file'], t['copy'], 'rows to copy:', len(hit))
         for col, old, new in t['set']:
             if col not in head: fail(x['id'], t['file'], 'no column', col)
             elif hit and hit[0][head.index(col)] != old: fail(x['id'], col, 'is', hit[0][head.index(col)], 'not', old)

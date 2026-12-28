@@ -1,0 +1,59 @@
+{
+ "id": "unique-with-sockets",
+ "title": "Give a unique item sockets",
+ "effect": "The unique hand axe The Gnasher always drops with two sockets.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 3,
+  "reach": 1,
+  "risk": 1
+ },
+ "steps": [
+  "Fill in the next empty property of The Gnasher in UniqueItems.txt.",
+  "Find or make a new Gnasher. Old ones do not change."
+ ],
+ "tables": [
+  {
+   "file": "UniqueItems",
+   "key": "index",
+   "row": "The Gnasher",
+   "set": [
+    [
+     "prop5",
+     "",
+     "sock"
+    ],
+    [
+     "min5",
+     "",
+     "2"
+    ],
+    [
+     "max5",
+     "",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "Two is the most a Hand Axe can hold, see gemsockets in Weapons.txt. In Whist Mod every unique item has the maximum.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "Table edit only."
+ },
+ "credit": {
+  "text": "Based on an idea in Whist Mod by kidpaddle94 (whist), 2011",
+  "url": "https://d2mods.info/forum/viewtopic.php?t=58852"
+ }
+}
