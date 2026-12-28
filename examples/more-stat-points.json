@@ -1,0 +1,45 @@
+{
+ "id": "more-stat-points",
+ "title": "Give more stat points per level",
+ "effect": "The Sorceress gets 10 stat points for every level instead of 5.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 3,
+  "reach": 3,
+  "risk": 1
+ },
+ "steps": [
+  "Change one cell in the Sorceress row of CharStats.txt.",
+  "Gain a level and open the character screen."
+ ],
+ "tables": [
+  {
+   "file": "CharStats",
+   "key": "class",
+   "row": "Sorceress",
+   "set": [
+    [
+     "StatPerLevel",
+     "5",
+     "10"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "Each class has its own row. Levels gained before the change keep their old points.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "Table edit only."
+ }
+}

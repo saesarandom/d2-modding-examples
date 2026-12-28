@@ -1,0 +1,45 @@
+{
+ "id": "easier-hell",
+ "title": "Soften the Hell resistance penalty",
+ "effect": "Hell takes 40 from your resistances instead of 100.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 3,
+  "reach": 5,
+  "risk": 1
+ },
+ "steps": [
+  "Change one cell in the Hell row of DifficultyLevels.txt.",
+  "Enter a Hell game and compare your resistances with Normal."
+ ],
+ "tables": [
+  {
+   "file": "DifficultyLevels",
+   "key": "Name",
+   "row": "Hell",
+   "set": [
+    [
+     "ResistPenalty",
+     "-100",
+     "-40"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "Nightmare has its own row with 40. DeathExpPenalty in the same rows is the experience you lose when you die.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "Table edit only."
+ }
+}

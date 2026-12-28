@@ -23,7 +23,7 @@ for x in examples:
     if not {'for', 'values_match', 'tested_in_game', 'note'} <= x.get('versions', {}).keys(): fail(x['id'], 'versions')
     for t in x['tables']:
         head, rows = load(t['file'])
-        hit = [r for r in rows if r[head.index(t['key'])] == t['row']]
+        hit = [r for r in rows if r[head.index(t['key'])] == t['row'] and all(r[head.index(c)] == v for c, v in t.get('where', {}).items())]
         if len(hit) != (0 if t.get('new') else 1): fail(x['id'], t['file'], t['row'], 'rows found:', len(hit))
         if t.get('copy'):
             hit = [r for r in rows if r[head.index(t['key'])] == t['copy']]

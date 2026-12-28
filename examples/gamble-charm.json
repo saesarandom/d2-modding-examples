@@ -1,0 +1,47 @@
+{
+ "id": "gamble-charm",
+ "title": "Add an item to gambling",
+ "effect": "Grand Charms can show up when you gamble.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 3,
+  "reach": 3,
+  "risk": 1
+ },
+ "steps": [
+  "Add one row at the end of Gamble.txt.",
+  "Gamble at Gheed. The list is random, so a charm may take a few visits."
+ ],
+ "tables": [
+  {
+   "file": "Gamble",
+   "key": "code",
+   "row": "cm3",
+   "new": true,
+   "set": [
+    [
+     "name",
+     "",
+     "Grand Charm"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "The price is the gamble cost column in Misc.txt, 32000 here.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "Gamble.txt is in d2exp.mpq. Only the 1.14b copy was checked."
+ },
+ "credit": {
+  "text": "Based on an idea in BaseMod by devurandom, 2018",
+  "url": "https://d2mods.info/forum/viewtopic.php?p=495232#p495232"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "id": "no-rain",
+ "title": "Turn off the rain in an area",
+ "effect": "It never rains in the Blood Moor.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 1,
+  "reach": 1,
+  "risk": 1
+ },
+ "steps": [
+  "Change one cell in the Blood Moor row of Levels.txt.",
+  "Start a new game and walk out of town."
+ ],
+ "tables": [
+  {
+   "file": "Levels",
+   "key": "Name",
+   "row": "Act 1 - Wilderness 1",
+   "set": [
+    [
+     "Rain",
+     "1",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "Every outdoor area has its own Rain cell. Some already have 0.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "Table edit only."
+ }
+}

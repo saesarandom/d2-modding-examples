@@ -1,0 +1,56 @@
+{
+ "id": "mercenary-skill",
+ "title": "Teach a mercenary another skill",
+ "effect": "The fire Rogue you hire in Act 1 shoots Multiple Shot instead of Fire Arrow.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 3,
+  "reach": 2,
+  "risk": 2
+ },
+ "steps": [
+  "Change two cells in one Rogue Scout row of Hireling.txt.",
+  "With an expansion character, hire a fire Rogue from Kashya on Normal."
+ ],
+ "tables": [
+  {
+   "file": "Hireling",
+   "key": "Hireling",
+   "row": "Rogue Scout",
+   "where": {
+    "SubType": "Fire - Normal",
+    "Version": "100",
+    "Level": "3"
+   },
+   "set": [
+    [
+     "Skill2",
+     "Fire Arrow",
+     "Multiple Shot"
+    ],
+    [
+     "Chance2",
+     "25",
+     "75"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "Each kind of mercenary has several rows, for higher levels and difficulties. This one is for levels 3 to 35. Chance2 is how eager they are to use the skill.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "Version 100 rows are for expansion characters, Version 0 rows for classic ones. Only the 1.14b table was compared."
+ },
+ "credit": {
+  "text": "Based on an idea in BaseMod by devurandom, 2018",
+  "url": "https://d2mods.info/forum/viewtopic.php?p=495232#p495232"
+ }
+}

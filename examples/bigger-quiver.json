@@ -1,0 +1,45 @@
+{
+ "id": "bigger-quiver",
+ "title": "Fit more arrows in a quiver",
+ "effect": "A quiver of arrows holds 500 instead of 350.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 2,
+  "reach": 2,
+  "risk": 1
+ },
+ "steps": [
+  "Change one cell in the aqv row of Misc.txt.",
+  "Pick up or buy arrows and put two quivers together."
+ ],
+ "tables": [
+  {
+   "file": "Misc",
+   "key": "code",
+   "row": "aqv",
+   "set": [
+    [
+     "maxstack",
+     "350",
+     "500"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "Stay at 511 or less, because a saved item has no room for a bigger number. Bolts are the cqv row.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "Table edit only."
+ }
+}

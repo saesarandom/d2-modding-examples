@@ -1,0 +1,50 @@
+{
+ "id": "early-teleport",
+ "title": "Learn a skill earlier",
+ "effect": "The Sorceress can learn Teleport at level 2, without Telekinesis first.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 4,
+  "reach": 2,
+  "risk": 1
+ },
+ "steps": [
+  "Change two cells in the Teleport row of Skills.txt.",
+  "Make a Sorceress, gain a level and put the point in Teleport."
+ ],
+ "tables": [
+  {
+   "file": "Skills",
+   "key": "skill",
+   "row": "Teleport",
+   "set": [
+    [
+     "reqlevel",
+     "18",
+     "1"
+    ],
+    [
+     "reqskill1",
+     "Telekinesis",
+     ""
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "The skill tree still draws the line from Telekinesis, because that is part of the picture. Items with Teleport need a lower level too.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "Table edit only."
+ }
+}

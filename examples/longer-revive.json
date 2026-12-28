@@ -1,0 +1,45 @@
+{
+ "id": "longer-revive",
+ "title": "Make summoned monsters stay longer",
+ "effect": "Revived monsters fight for 10 minutes instead of 3.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 3,
+  "reach": 2,
+  "risk": 1
+ },
+ "steps": [
+  "Change one cell in the Revive row of Skills.txt.",
+  "Revive a monster with a Necromancer of level 30 or more."
+ ],
+ "tables": [
+  {
+   "file": "Skills",
+   "key": "skill",
+   "row": "Revive",
+   "set": [
+    [
+     "Param3",
+     "4500",
+     "15000"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game yet",
+ "note": "The time is in frames, 25 a second. Param4 can add more for every skill level, and petmax is how many you can have.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "Table edit only."
+ }
+}
