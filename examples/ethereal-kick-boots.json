@@ -1,0 +1,29 @@
+{
+ "id": "ethereal-kick-boots",
+ "title": "Ethereal boots kick harder",
+ "effect": "Ethereal boots give 50% more kick damage to Dragon Talon, Dragon Tail and Dragon Flight. The boots show the higher numbers.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 3,
+  "work": 2,
+  "effect": 3,
+  "reach": 2,
+  "risk": 2
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as ethereal-kick-boots.patch in that folder and run: git apply ethereal-kick-boots.patch",
+  "Build it as docs/building.md says and put build/d2.exe next to Game.exe in a copy of your 1.14 game.",
+  "Run d2.exe -w and compare the kick damage of normal and ethereal boots on an Assassin."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Client/UI/Inv.cpp b/Source/D2Client/UI/Inv.cpp\nindex f125ed2..1cbb8d1 100644\n--- a/Source/D2Client/UI/Inv.cpp\n+++ b/Source/D2Client/UI/Inv.cpp\n@@ -1988,6 +1988,10 @@ static void __stdcall sFormatDefenseRangeText(::UNIT * pUnit, D2ItemsTxt * pStat\n       }\n     } else if (D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Boots)) {\n       nStringId = 0x5516;\n+      if (D2Common::ITEMS::Items::GetItemDataD2ItemFlagIsEthereal(pUnit)) {\n+        nMinDefense = nMinDefense * 3 / 2;\n+        nMaxDefense = nMaxDefense * 3 / 2;\n+      }\n     } else {\n       return;\n     }\ndiff --git a/Source/D2Common/Skills/Skills.cpp b/Source/D2Common/Skills/Skills.cpp\nindex 68490d3..efd0ab4 100644\n--- a/Source/D2Common/Skills/Skills.cpp\n+++ b/Source/D2Common/Skills/Skills.cpp\n@@ -2405,8 +2405,10 @@ void __stdcall CalcKickDamage(UNIT * pUnit, int * pnMinDamage, int * pnMaxDamage\n     if (pBoots && UnitGetType(pBoots) == UNIT_ITEM) {\n       D2ItemsTxt* pBootsTxt = DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pBoots));\n       if (pBootsTxt) {\n-        int32_t nMinDamage = nKickDamage + pBootsTxt->nMinDam;\n-        int32_t nMaxDamage = nKickDamage + pBootsTxt->nMaxDam;\n+        // Ethereal boots kick 50% harder\n+        const int32_t nPercent = ITEMS::Items::GetItemDataD2ItemFlagIsEthereal(pBoots) ? 150 : 100;\n+        int32_t nMinDamage = nKickDamage + pBootsTxt->nMinDam * nPercent / 100;\n+        int32_t nMaxDamage = nKickDamage + pBootsTxt->nMaxDam * nPercent / 100;\n         int32_t nDamageBonus = 0;\n         int32_t nAttributeFactor = ITEMS::Items::GetItemsTxtStrBonus(pBoots);\n         if (nAttributeFactor) {\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "Only the damage of the boots themselves goes up. Bonuses such as +kick damage and the part from Strength and Dexterity are added after that, as before.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8. Other versions need their own patch."
+ }
+}
