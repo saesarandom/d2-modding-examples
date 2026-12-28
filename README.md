@@ -32,3 +32,7 @@ Copy a file in `examples/`, name it after its `id`, and run `check.py`. In `tabl
 ## License
 
 MIT, see `LICENSE`. It covers the texts, the page, the scripts and our own changes. The unchanged lines around each code patch come from the game, and Diablo II belongs to Blizzard Entertainment, which has no part in this project. No game files are included.
+
+## Thank you
+
+Without these people this wouldn't exist: KingPin, Necrolis, Nefarius, Lolet, Whist, Mnw1995, Misiek1294, Ogodei, Dav92, AFJ666, Kaladann, DarkQuake, Zekken and devurandom.
