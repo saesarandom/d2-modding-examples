@@ -1,0 +1,58 @@
+{
+ "id": "rabies-spread",
+ "title": "Rabies spreads farther",
+ "effect": "An infected monster passes Rabies on from twice as far away and twice as often.",
+ "how": "Tables",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 3,
+  "reach": 1,
+  "risk": 1
+ },
+ "steps": [
+  "In Missiles.txt, change Param1 of rabiesplague and Range of rabiescontagion as below.",
+  "Start the game with -direct -txt.",
+  "Bite one monster in a loose pack with Rabies and watch the poison spread."
+ ],
+ "tables": [
+  {
+   "file": "Missiles",
+   "key": "Missile",
+   "row": "rabiesplague",
+   "set": [
+    [
+     "Param1",
+     "4",
+     "2"
+    ]
+   ]
+  },
+  {
+   "file": "Missiles",
+   "key": "Missile",
+   "row": "rabiescontagion",
+   "set": [
+    [
+     "Range",
+     "20",
+     "40"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Not tried in the game",
+ "note": "The infected monster keeps sending out invisible missiles that carry the poison. Param1 is the number of frames between them, and Range is how many frames each one flies. The damage and the length of the poison stay the same.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.10",
+   "1.11b",
+   "1.13c",
+   "1.14b"
+  ],
+  "tested_in_game": [],
+  "note": "The same values in all four compared versions."
+ }
+}
