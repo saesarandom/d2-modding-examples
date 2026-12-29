@@ -1,0 +1,47 @@
+{
+ "id": "new-thunder-storm-bolt",
+ "title": "New bolt for Thunder Storm",
+ "effect": "Thunder Storm strikes with a tall, yellow-white zigzag bolt with branches. It flashes, flickers into a second shape and fades.",
+ "how": "Tables and art",
+ "scores": {
+  "skill": 3,
+  "work": 2,
+  "effect": 4,
+  "reach": 2,
+  "risk": 1
+ },
+ "steps": [
+  "Install Python and run: pip install pillow",
+  "Save the code below as bolt.py and run: python bolt.py. It draws the eight frames and writes StormBolt.dcc.",
+  "Put StormBolt.dcc into data\\global\\missiles in your game folder.",
+  "Change one cell in Missiles.txt as below, so only Thunder Storm uses the new file.",
+  "Start the game with -direct -txt and cast Thunder Storm near monsters."
+ ],
+ "tables": [
+  {
+   "file": "Missiles",
+   "key": "Missile",
+   "row": "thunderstorm1",
+   "set": [
+    [
+     "CelFile",
+     "LightningboltBig",
+     "StormBolt"
+    ]
+   ]
+  }
+ ],
+ "code": "# Draws a new Thunder Storm bolt and saves it as StormBolt.dcc.  Needs: pip install pillow\nimport random, struct\nfrom PIL import Image, ImageChops, ImageDraw, ImageFilter\n\nW, H = 112, 240          # size in pixels, both a multiple of 4\nLEFT, TOP = -56, -234    # where the picture sits, counted from the spot that is hit\n# The game starts Thunder Storm's bolt 280 pixels up and lets it fall 40 a frame. This keeps ours in place.\nFALL = [280 - 40 * i for i in range(8)]\nSEED = 12                # another number is another bolt\nGLOW = 1.0               # 0.5 is a thin bolt, 2 a very bright one\n# One line per frame: which bolt, how far down it has come, how bright it is. The first one stays empty,\n# because the game shows it once more at the end.\nFRAMES = [(0, 1, 0), (0, .55, .7), (0, 1, 1.3), (0, 1, 1), (1, 1, 1), (1, 1, .6), (0, 1, .6), (0, 1, .25)]\n# Palette colours from dark to bright, the same in all five acts. The game adds them to the picture, so black is clear.\nRAMP = [(0, 0), (174, 12), (2, 24), (3, 36), (4, 51), (6, 64), (7, 73), (24, 88), (26, 101), (13, 125), (14, 154), (170, 228), (171, 250)]\n\n\ndef zigzag(r, x, y, end_x, end_y, swing):\n    points, side = [(x, y)], 1\n    while y < end_y - 14:\n        y += r.uniform(9, 24)\n        t = (y - points[0][1]) / (end_y - points[0][1])\n        side = -side if r.random() < .8 else side\n        points.append((x + (end_x - x) * t + side * r.uniform(.3, 1) * swing, y + r.uniform(-7, 3)))\n    return points + [(end_x, end_y)]\n\n\ndef draw(shape, length, light):\n    r = random.Random(SEED + shape)\n    trunk = zigzag(r, W / 2 + r.uniform(-12, 12), 2, W / 2, H - 8, 17)\n    lines = [(trunk, 1.6)]\n    for part, reach in ((.3, 75), (.55, 80), (.7, 60)):\n        x, y = trunk[int(len(trunk) * part)]\n        lines.append((zigzag(r, x, y, x + r.choice((-1, 1)) * r.uniform(26, 42), min(y + reach, H - 14), 8), .8))\n    img = Image.new('L', (W * 4, H * 4))\n    d = ImageDraw.Draw(img)\n    for points, width in lines:\n        points = [(x * 4, y * 4) for x, y in points if y <= H * length]\n        d.line(points, 255, int(width * 4), 'curve')\n    core = img.resize((W, H), Image.LANCZOS)\n    glow = ImageChops.add(core.filter(ImageFilter.GaussianBlur(2.5)).point(lambda v: v * 1.7 * GLOW),\n                          core.filter(ImageFilter.GaussianBlur(8)).point(lambda v: v * 1.7 * GLOW))\n    out = ImageChops.add(core, glow).point(lambda v: v * light)\n    return [min(RAMP, key=lambda c: abs(c[1] - v))[0] for v in out.tobytes()]\n\n\nclass Bits:\n    def __init__(s): s.v = []\n    def put(s, value, n): s.v += [value >> i & 1 for i in range(n)]\n    def bytes(s): return bytes(sum(b << i for i, b in enumerate(s.v[p:p + 8])) for p in range(0, len(s.v), 8))\n\n\ndef plain_size(f):   # what the frame takes up unpacked, the game checks this number\n    size = 0\n    for y in range(H):\n        row = bytes(f[y * W:(y + 1) * W]).rstrip(b'\\0')\n        size += 1\n        while row:\n            clear = len(row) - len(row.lstrip(b'\\0'))\n            n = min(127, clear or (row + b'\\0').index(0))\n            size += 1 if clear else n + 1\n            row = row[n:]\n    return size\n\n\ndef dcc(frames):\n    used = sorted({0, *(c for f in frames for c in f)})\n    colours, pixels, seen, again = Bits(), Bits(), set(), 0\n    for f, fall in zip(frames, FALL):\n        for cy in range(0, H, 4):\n            for cx in range(0, W, 4):\n                again += (cx, cy + fall) in seen\n                seen.add((cx, cy + fall))\n                places = [(cy + j) * W + cx + i for j in range(4) for i in range(4)]\n                cell = [used.index(f[p]) for p in places]\n                while len(set(cell)) > 4:   # a 4x4 cell holds four colours: join the two closest\n                    s = sorted(set(cell))\n                    a, b = min(zip(s, s[1:]), key=lambda p: p[1] - p[0] if p[0] else 99)\n                    cell = [b if c == a else c for c in cell]\n                for p, c in zip(places, cell): f[p] = used[c]\n                at, values = 0, sorted(set(cell) - {0})\n                for v in values:\n                    colours.put(v - at, 4)\n                    at = v\n                if len(values) < 4: colours.put(0, 4)\n                slots = (values[::-1] + [0] * 4)[:4]\n                if slots[0] != slots[1]:\n                    for c in cell: pixels.put(slots.index(c), 1 if slots[1] == slots[2] else 2)\n    n, sizes = len(frames), [plain_size(f) for f in frames]\n    total = sum(sizes) + 35 * n\n    out = Bits()\n    out.put(total, 32); out.put(0, 2)\n    for bits in (0, 9, 9, 9, 9, 0, 15): out.put(bits, 4)      # 9 is 16 bits, 15 is 32 bits\n    for size, fall in zip(sizes, FALL):\n        for value in (W, H, LEFT, TOP + fall + H - 1): out.put(value & 0xFFFF, 16)\n        out.put(size, 32); out.put(0, 1)\n    out.put(again * 4, 20)\n    for c in range(256): out.put(c in used, 1)\n    out.v += [1] * (again * 4) + colours.v + pixels.v\n    return struct.pack('<BBBIIII', 0x74, 6, 1, n, 1, 24 + total + 4 * n, 19) + out.bytes()\n\n\nopen('StormBolt.dcc', 'wb').write(dcc([draw(*f) for f in FRAMES]))\n",
+ "status": "Works in the game",
+ "note": "Change SEED for another shape, GLOW for more light and RAMP for other colours. This missile is drawn as light, so black is see-through and no background has to be cut out. The game lets this bolt fall from the sky, and FALL holds the picture in place. For a missile that does not fall, set all of FALL to 0. The short white flash of the whole screen is the game's own.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.14b"
+  ],
+  "tested_in_game": [
+   "1.14d"
+  ],
+  "note": "How the bolt falls was read in the 1.14d source. In the other versions it was not tried."
+ }
+}
