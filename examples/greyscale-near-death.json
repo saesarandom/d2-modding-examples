@@ -1,0 +1,28 @@
+{
+ "id": "greyscale-near-death",
+ "title": "Greyscale when you're nearly dead",
+ "effect": "Below 40% life the colours of the world start to fade, and at 10% it is black and white. The interface keeps its colours.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 3,
+  "work": 1,
+  "effect": 4,
+  "reach": 4,
+  "risk": 1
+ },
+ "steps": [
+  "Apply the patch from the Act 1 mood example (act1-mood) first, this one builds on it.",
+  "Save the code below as greyscale-near-death.patch in the same folder and run: git apply greyscale-near-death.patch",
+  "Build it as docs/building.md says, start it with -w -opengl and lose some life in Act 1."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Client/Game/View.cpp b/Source/D2Client/Game/View.cpp\nindex 9d838ec..e1ab5ee 100644\n--- a/Source/D2Client/Game/View.cpp\n+++ b/Source/D2Client/Game/View.cpp\n@@ -761,6 +761,11 @@ static void DrawMood(eD2LevelId eLevel, TVIEWDATA * pGameView) {\n       return;\n     }\n \n+    // Colours fade from 40% of your life and are gone at 10%.\n+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();\n+    float fLife = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_HITPOINTS, 0) / (D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pPlayer) + 1.0f);\n+    D2OpenGL::oglMood::gfGrey = fLife > 0.4f ? 0.0f : fLife < 0.1f ? 1.0f : (0.4f - fLife) / 0.3f;\n+\n     int nIndex;\n     int nTicks;\n     BOOL bEclipse;\ndiff --git a/Source/D2OpenGL/Src/oglMood.cpp b/Source/D2OpenGL/Src/oglMood.cpp\nindex 4fd53c4..a514184 100644\n--- a/Source/D2OpenGL/Src/oglMood.cpp\n+++ b/Source/D2OpenGL/Src/oglMood.cpp\n@@ -21,6 +21,7 @@ uniform vec2 uOrigin;   // viewport corner in the window\n uniform vec2 uSize;     // viewport size in pixels\n uniform vec2 uTexSize;\n uniform vec2 uCam;      // world position of the top left corner\n+uniform float uGrey;    // 1 is black and white\n uniform float uTime;    // seconds\n uniform vec4 uSky;      // day, sunset, sunrise, night: together 1\n uniform float uInside;  // 1 in caves and crypts\n@@ -94,6 +95,8 @@ void main() {\n   }\n   graded += glow / 12.8 * mix(0.45, 0.12, uSky.x * (1.0 - uInside));\n \n+  graded = mix(graded, vec3(dot(graded, vec3(0.299, 0.587, 0.114))), uGrey);\n+\n   // Darker edges.\n   vec2 e = uv - 0.5;\n   float edge = mix(dot(uSky, vec4(0.35, 0.7, 0.7, 1.15)), 1.3, uInside);\n@@ -231,6 +234,7 @@ void Draw(int nCamX, int nCamY, float fHour, bool bInside) {\n     gl.Uniform2f(at(\"uSize\"), anView[2], anView[3]);\n     gl.Uniform2f(at(\"uTexSize\"), nTexW, nTexH);\n     gl.Uniform2f(at(\"uCam\"), nCamX % 65536, nCamY % 65536);\n+    gl.Uniform1f(at(\"uGrey\"), gfGrey);\n     gl.Uniform1f(at(\"uTime\"), (GetTickCount() % 3600000) / 1000.0f);\n     gl.Uniform4f(at(\"uSky\"), fDay, bEvening ? fTwilight : 0, bEvening ? 0 : fTwilight, fNight);\n     gl.Uniform1f(at(\"uInside\"), bInside ? 1.0f : 0.0f);\ndiff --git a/Source/D2OpenGL/Src/oglMood.h b/Source/D2OpenGL/Src/oglMood.h\nindex 38f681f..e3cc70e 100644\n--- a/Source/D2OpenGL/Src/oglMood.h\n+++ b/Source/D2OpenGL/Src/oglMood.h\n@@ -2,6 +2,9 @@\n \n namespace D2OpenGL::oglMood {\n \n+// How grey the world is: 0 not at all, 1 completely.\n+inline float gfGrey = 0;\n+\n // Paints the Act 1 mood over the finished world, before the interface is drawn.\n // nCamX, nCamY: world position of the screen's top left corner, so the fog stays on the ground.\n // nHour: the game's time of day in degrees (0 sunrise, 90 noon, 180 sunset, 270 midnight).\n",
+ "status": "Seen working in a Linux build, the Windows build is not tried yet",
+ "note": "0.4 and 0.1 in View.cpp are the life where the fading starts and ends. It works where the mood does: in Act 1, with the mood turned on (J). It fits together with the campfire bloom and the god rays.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8, other versions need their own."
+ }
+}
