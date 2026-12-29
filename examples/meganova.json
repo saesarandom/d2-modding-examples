@@ -1,0 +1,29 @@
+{
+ "id": "meganova",
+ "title": "Meganova: Nova with three rings",
+ "effect": "Nova sends out three rings at once, one inside the other. Monsters can be hit by more than one of them.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 4,
+  "work": 1,
+  "effect": 4,
+  "reach": 2,
+  "risk": 2
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as meganova.patch in that folder and run: git apply meganova.patch",
+  "Build it as docs/building.md says and put build/d2.exe next to Game.exe in a copy of your 1.14 game.",
+  "Cast Nova with a Sorceress."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Client/Skills/SkillsSor.cpp b/Source/D2Client/Skills/SkillsSor.cpp\nindex c123a27..36389eb 100644\n--- a/Source/D2Client/Skills/SkillsSor.cpp\n+++ b/Source/D2Client/Skills/SkillsSor.cpp\n@@ -244,7 +244,10 @@ BOOL __fastcall CltDoFuncNova(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLv\n \n       nBaseVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(eMissileId, nSkillLvl);\n       nBaseVelocity += (int32_t)D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[0], eSkill, nSkillLvl);\n-      Skills::SpawnMissilesAtTarget(pUnit, pUnit, eMissileId, ~MISSILE_ARROW, eSkill, nSkillLvl, nBaseVelocity);\n+      const int nRings = eSkill == SKILL_NOVA ? 3 : 1; // Meganova: the same number is in SkillSor.cpp\n+      for (int nRing = nRings; nRing > 0; nRing--) {\n+        Skills::SpawnMissilesAtTarget(pUnit, pUnit, eMissileId, ~MISSILE_ARROW, eSkill, nSkillLvl, nBaseVelocity * nRing / nRings);\n+      }\n       return 1;\n     }\n \ndiff --git a/Source/D2Game/Skills/SkillSor.cpp b/Source/D2Game/Skills/SkillSor.cpp\nindex 10442cc..120c452 100644\n--- a/Source/D2Game/Skills/SkillSor.cpp\n+++ b/Source/D2Game/Skills/SkillSor.cpp\n@@ -619,7 +619,10 @@ BOOL __fastcall SrvDoFuncNovaFrostNova(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2S\n       int32_t nVelocity;\n       nVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(peMissileId, nSkillLvl);\n       nVelocity += (int32_t)D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxtBase->calc[0], eSkill, nSkillLvl);\n-      SkillsServer::CreateMissileRing(pGame, pUnit, pUnit, peMissileId, eSkill, nSkillLvl, nVelocity);\n+      const int nRings = eSkill == SKILL_NOVA ? 3 : 1; // Meganova: the same number is in SkillsSor.cpp\n+      for (int nRing = nRings; nRing > 0; nRing--) {\n+        SkillsServer::CreateMissileRing(pGame, pUnit, pUnit, peMissileId, eSkill, nSkillLvl, nVelocity * nRing / nRings);\n+      }\n       return 1;\n     }\n \n",
+ "status": "Seen working in a Linux build, the Windows build is not tried yet",
+ "note": "Change the 3 in both files for another number of rings. The first file makes the rings that hurt, the second the ones you see, so keep the two numbers the same. Each ring is slower than the one outside it. A monster can be hit again after 4 frames (NextDelay in Missiles.txt), so think about less damage or more mana in Skills.txt. Frost Nova and Poison Nova use the same code: take out the SKILL_NOVA check to change them too.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8, other versions need their own."
+ }
+}
