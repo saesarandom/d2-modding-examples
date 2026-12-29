@@ -1,0 +1,92 @@
+{
+ "id": "mana-percent-on-kill",
+ "title": "3% of your mana back on every kill",
+ "effect": "A new item bonus gives back 3% of your maximum mana each time you kill something. The Manald Heal ring gets it as an extra bonus.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 4,
+  "work": 3,
+  "effect": 4,
+  "reach": 3,
+  "risk": 3
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as mana-percent-on-kill.patch in that folder and run: git apply mana-percent-on-kill.patch",
+  "Build it as docs/building.md says and put build/d2.exe next to Game.exe in a copy of your 1.14 game.",
+  "Copy the item_manaafterkill row to the end of ItemStatCost.txt and the mana-kill row to the end of Properties.txt. Change the copies as below.",
+  "Give mana-kill% to Manald Heal in UniqueItems.txt.",
+  "Start the game with d2.exe -w -direct -txt, wear the ring, use up your mana and kill something."
+ ],
+ "tables": [
+  {
+   "file": "ItemStatCost",
+   "key": "Stat",
+   "row": "item_manaafterkill_percent",
+   "new": true,
+   "copy": "item_manaafterkill",
+   "set": [
+    [
+     "ID",
+     "138",
+     "359"
+    ],
+    [
+     "itemeventfunc1",
+     "17",
+     "33"
+    ],
+    [
+     "descfunc",
+     "1",
+     "4"
+    ]
+   ]
+  },
+  {
+   "file": "Properties",
+   "key": "code",
+   "row": "mana-kill%",
+   "new": true,
+   "copy": "mana-kill",
+   "set": [
+    [
+     "stat1",
+     "item_manaafterkill",
+     "item_manaafterkill_percent"
+    ]
+   ]
+  },
+  {
+   "file": "UniqueItems",
+   "key": "index",
+   "row": "Manald Heal",
+   "set": [
+    [
+     "prop5",
+     "",
+     "mana-kill%"
+    ],
+    [
+     "min5",
+     "",
+     "3"
+    ],
+    [
+     "max5",
+     "",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "code": "diff --git a/Source/D2Game/Skills/SkillItem.cpp b/Source/D2Game/Skills/SkillItem.cpp\nindex 2b2f9f5..8d5cb2f 100644\n--- a/Source/D2Game/Skills/SkillItem.cpp\n+++ b/Source/D2Game/Skills/SkillItem.cpp\n@@ -1968,6 +1968,30 @@ BOOL __fastcall ItemEventReplenishManaFlat(::SGAMEDATA * pGame, uint32_t nUnitEv\n     return 1;\n }\n \n+// Gives back a percentage of maximum mana on every kill.\n+BOOL __fastcall ItemEventReplenishManaPercent(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::UNIT * pUnit, ::UNIT * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {\n+    if (!pUnit || !pTarget || UnitGetType(pUnit) != UNIT_PLAYER) {\n+      return 0;\n+    }\n+\n+    int32_t nStatPct = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, eSkill >> 0x10, eSkill);\n+    if (!nStatPct) {\n+      return 0;\n+    }\n+\n+    int nMaxMana = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);\n+    int nCurMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANA, 0);\n+    if (nCurMana >= nMaxMana) {\n+      return 0;\n+    }\n+\n+    nCurMana += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxMana, nStatPct, 100);\n+    nCurMana = nCurMana <= 0 ? 0 : nCurMana;\n+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MANA, nCurMana < nMaxMana ? nCurMana : nMaxMana, 0);\n+    D2Common::Units::SetOverlay(pUnit, 0x98, 0);\n+    return 1;\n+}\n+\n // 1.14d mac: 0025a0d4\n BOOL __fastcall ItemEventReplenishLifeFlat(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::UNIT * pUnit, ::UNIT * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {\n     if (!pUnit || !pTarget) {\ndiff --git a/Source/D2Game/Skills/SkillItem.h b/Source/D2Game/Skills/SkillItem.h\nindex 68f10a7..c6dd761 100644\n--- a/Source/D2Game/Skills/SkillItem.h\n+++ b/Source/D2Game/Skills/SkillItem.h\n@@ -91,6 +91,7 @@ BOOL __fastcall ItemEventOpenWounds(::SGAMEDATA * pGame, uint32_t nUnitEvent, st\n // Item-event handler that applies the Crushing Blow effect. Reads the chance from ITEM_GetMinimalStatValueShifted and rolls against the unit seed. Computes the divisor (1/4 vs monsters, 1/8 vs bosses/champions, 1/10 vs players/mercs) scaled by player-count multiplier; doubles for open wounds (nUnitEvent==6). Reduces target HP by (current_HP / divisor) after subtracting physical resistance, clamped to 1 HP minimum. Sets an overlay (0x93) and marks the damage-result struct (pDamage+4 |= 2) if the target would die.\n BOOL __fastcall ItemEventCrushingBlow(::SGAMEDATA * pGame, uint32_t nUnitEvent, struct UNIT * pUnit, struct UNIT * pTarget, struct D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl);\n BOOL __fastcall ItemEventReplenishManaFlat(::SGAMEDATA * pGame, uint32_t nUnitEvent, struct UNIT * pUnit, struct UNIT * pTarget, struct D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl);\n+BOOL __fastcall ItemEventReplenishManaPercent(::SGAMEDATA * pGame, uint32_t nUnitEvent, struct UNIT * pUnit, struct UNIT * pTarget, struct D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl);\n BOOL __fastcall ItemEventReplenishLifeFlat(::SGAMEDATA * pGame, uint32_t nUnitEvent, struct UNIT * pUnit, struct UNIT * pTarget, struct D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl);\n BOOL __fastcall ItemEventLifeDrainDemon(::SGAMEDATA * pGame, uint32_t nUnitEvent, struct UNIT * pUnit, struct UNIT * pTarget, struct D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl);\n // Server-side item hit-event handler that applies a slow state to a target. Reads the slow percentage from the item's stat (via ITEM_GetMinimalStatValueShifted). Clamps the slow to 50% for players/bosses/mercs/champions, 75% for normal monsters, 90% for others. Applies UNIT_STATE_SLOWED with STATS_VELOCITYPERCENT, attackrate, and other_animrate for 750 frames. Returns 1 if state was successfully applied.\ndiff --git a/Source/D2Game/Skills/SkillsServer.cpp b/Source/D2Game/Skills/SkillsServer.cpp\nindex 42fb024..bc0bcde 100644\n--- a/Source/D2Game/Skills/SkillsServer.cpp\n+++ b/Source/D2Game/Skills/SkillsServer.cpp\n@@ -3041,7 +3041,7 @@ D2SUnitEventStrc * __fastcall D2SetAuraEvent(::SGAMEDATA * pGame, ::UNIT * pUnit\n     (D2ItemStatCostItemEventFunc)&D2Game::SKILLS::SkillItem::ItemEventCastOnDeath,\n     (D2ItemStatCostItemEventFunc)&D2Game::SKILLS::SkillItem::ItemEventReviveMonster,\n     nullptr,\n-    nullptr,\n+    (D2ItemStatCostItemEventFunc)&D2Game::SKILLS::SkillItem::ItemEventReplenishManaPercent, // 33\n     nullptr,\n     nullptr,\n     nullptr,\n",
+ "status": "Built from the source, not tried in the game",
+ "note": "The normal bonus gives a fixed number, so it gets weak later on. This one grows with your mana: 3 points with 100 mana, 30 with 1000. Several items add up, and one item can have at most 127%. ID must be the next free number, so use another one if you also made one of the other new bonuses. Characters who own such an item won't load right in the normal game.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The tables were checked against 1.14b. The patch fits the Redivivus source at commit 195cba8, other versions need their own."
+ }
+}
