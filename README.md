@@ -27,6 +27,7 @@ Copy a file in `examples/`, name it after its `id`, and run `check.py`. In `tabl
 
 - kidpaddle94 (whist): skill scrolls, stat bonuses and the stationary avatar, from the tutorials on [diablo2.org](https://diablo2.org/kb), and five simple examples based on ideas in [Whist Mod](https://d2mods.info/forum/viewtopic.php?t=58852). The stationary avatar goes back to an idea by Brother Laz.
 - devurandom: twelve examples based on ideas in [BaseMod](https://d2mods.info/forum/viewtopic.php?p=495232#p495232).
+- Medalmonkey (Derekplus): the spinning rings in one example, from the Spin Spell Pack on [derekplus.com](http://www.derekplus.com/). The art itself is not included.
 - seperaGG for d2hausos and jaenster for Redivivus, the sources the code patches are made for.
 
 ## License

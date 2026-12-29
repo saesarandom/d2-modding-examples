@@ -1,0 +1,62 @@
+{
+ "id": "spinning-ring-nova",
+ "title": "Nova made of spinning rings",
+ "effect": "Nova flies out as 64 small spinning lightning rings that make one big ring. Frost Nova does the same with rings of fire.",
+ "how": "Tables and art",
+ "scores": {
+  "skill": 1,
+  "work": 1,
+  "effect": 5,
+  "reach": 2,
+  "risk": 1
+ },
+ "steps": [
+  "Download the Spin Spell Pack by Medalmonkey from derekplus.com.",
+  "Put 0015.dcc and 0012.dcc from its DCC folder into data\\global\\missiles in your game folder and rename them to spin0015.dcc and spin0012.dcc.",
+  "Change one cell in each of the two rows of Missiles.txt as below.",
+  "Start the game with -direct -txt and cast Nova or Frost Nova outside the town."
+ ],
+ "tables": [
+  {
+   "file": "Missiles",
+   "key": "Missile",
+   "row": "nova",
+   "set": [
+    [
+     "CelFile",
+     "ElectricNova",
+     "spin0015"
+    ]
+   ]
+  },
+  {
+   "file": "Missiles",
+   "key": "Missile",
+   "row": "frostnova",
+   "set": [
+    [
+     "CelFile",
+     "FrostNova",
+     "spin0012"
+    ]
+   ]
+  }
+ ],
+ "code": "",
+ "status": "Seen working in a Linux build, the Windows build is not tried yet",
+ "note": "Nova is 64 missiles flying outward, and each of them draws its CelFile. A picture of a whole ring is therefore drawn 64 times. The missiles are drawn as light, so where many rings overlap the picture turns white: the bright 0014 is too much together with Meganova, while 0011, 0012 and 0015 stay clear. Only the look changes. Frost Nova still does cold damage. The art is not in this repo. Credit Medalmonkey if you use it in your mod.",
+ "versions": {
+  "for": "1.10 to 1.14",
+  "values_match": [
+   "1.14b"
+  ],
+  "tested_in_game": [
+   "1.14d"
+  ],
+  "note": "In the other versions it was not tried."
+ },
+ "credit": {
+  "text": "Art from the Spin Spell Pack by Medalmonkey (Derekplus)",
+  "url": "http://www.derekplus.com/"
+ }
+}
