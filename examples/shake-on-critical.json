@@ -1,0 +1,29 @@
+{
+ "id": "shake-on-critical",
+ "title": "Screen shake on critical hits",
+ "effect": "The screen jolts for a quarter of a second when your weapon lands a Critical Strike or Deadly Strike.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 3,
+  "work": 1,
+  "effect": 3,
+  "reach": 3,
+  "risk": 1
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as shake-on-critical.patch in that folder and run: git apply shake-on-critical.patch",
+  "Build it as docs/building.md says and put build/d2.exe next to Game.exe in a copy of your 1.14 game.",
+  "Hit monsters with a character who has Critical Strike or an item with Deadly Strike."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Game/Unit/SUnitDmg.cpp b/Source/D2Game/Unit/SUnitDmg.cpp\nindex dd47fbf..4f0fc74 100644\n--- a/Source/D2Game/Unit/SUnitDmg.cpp\n+++ b/Source/D2Game/Unit/SUnitDmg.cpp\n@@ -20,6 +20,7 @@\n #include \"Source/D2Game/Player/PlayerPets.h\"\n #include \"Source/D2Game/Quests/QUESTS.h\"\n #include \"Source/D2Game/Skills/SkillAss.h\"\n+namespace D2Client::GAME::View { void __fastcall SetShake(int32_t nAmplitude, int32_t nFadeInMs, int32_t nHoldMs, int32_t nFadeOutMs); }\n #include \"Source/D2Game/Skills/SkillEMonst.h\"\n #include \"Source/D2Game/Seed.h\"\n #include \"Source/D2Game/Unit/Party.h\"\n@@ -1504,6 +1505,9 @@ void __fastcall DamageApplyDamageToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U\n     }\n \n     D2Common::Units::StoreLastAttacker(pVictim, pUnit);\n+    if (pDamage->wResultFlags & 0x2000 && pDamage->wResultFlags & 1 && eAttackerType == UNIT_PLAYER) { // 0x2000: Critical Strike or Deadly Strike\n+      D2Client::GAME::View::SetShake(6, 0, 80, 170); // how far in pixels, then fade in, hold and fade out in ms\n+    }\n     if (bApplyDefenseReduction) {\n       DamageApplyDefensiveReduction(pGame, pUnit, pVictim, pDamage);\n     }\n",
+ "status": "Seen working in a Linux build, the Windows build is not tried yet",
+ "note": "The shake is the game's own, the one big boss moments use. The numbers in SetShake are how far in pixels, then the fade in, the hold and the fade out in milliseconds. Try 12 for a brutal one. Single player only.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8, other versions need their own."
+ }
+}
