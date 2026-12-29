@@ -1,0 +1,31 @@
+{
+ "id": "god-rays",
+ "title": "God rays in Act 1",
+ "effect": "Shafts of light fall across the outdoor areas of Act 1: pale gold at sunrise, soft at noon, orange at sunset and faint blue moonlight at night. They lean with the time of day.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 4,
+  "work": 2,
+  "effect": 5,
+  "reach": 4,
+  "risk": 2
+ },
+ "steps": [
+  "Do the example \"Day, night and mood in Act 1\" (act1-mood) first, this one builds on it. It works with or without \"Bloom on the campfire\".",
+  "Save the code below as god-rays.patch in the same folder and run: git apply god-rays.patch",
+  "Build it again the same way and run d2.exe -w -opengl",
+  "Press K to go through sunset, night, sunrise and day. J turns the mood and the rays off."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2OpenGL/Src/oglMood.cpp b/Source/D2OpenGL/Src/oglMood.cpp\nindex 4fd53c4..44ce520 100644\n--- a/Source/D2OpenGL/Src/oglMood.cpp\n+++ b/Source/D2OpenGL/Src/oglMood.cpp\n@@ -85,6 +85,17 @@ void main() {\n   float fog = smoothstep(0.35, 0.8, n) * fogMost * (1.0 - fire);\n   graded = mix(graded, fogColor * (0.65 + 1.4 * dot(near, vec3(0.3, 0.59, 0.11))), fog);\n \n+  // God rays: shafts that fan out from a sun above the screen. It moves from left to right during the day.\n+  vec2 sun = vec2(0.5 + (uSky.y - uSky.z) * 0.8, 1.6);\n+  vec2 ray = (uv - sun) * vec2(uSize.x / uSize.y, 1.0);\n+  float across = atan(ray.x, -ray.y) * 20.0 + uCam.x * 0.004;\n+  float shaft = smoothstep(0.38, 0.72, noise(vec2(across, uTime * 0.10)) * 0.7 + noise(vec2(across * 2.7, uTime * 0.17)) * 0.3);\n+  shaft *= smoothstep(2.2, 0.6, length(ray)) * (0.6 + 0.4 * n);\n+  shaft *= dot(uSky, vec4(0.40, 1.15, 1.25, 0.40)) * (1.0 - uInside);\n+  vec3 rayColor = uSky.x * vec3(1.0, 0.95, 0.75) + uSky.y * vec3(1.0, 0.58, 0.28)\n+                + uSky.z * vec3(1.0, 0.82, 0.66) + uSky.w * vec3(0.45, 0.62, 1.0);\n+  graded += shaft * rayColor * (0.17 + c * 1.8) * (1.0 - fire);\n+\n   // Glow around torches, fire and spells.\n   vec3 glow = vec3(0.0);\n   for (int i = 0; i < 8; i++) {\n",
+ "status": "Works in the game",
+ "note": "Diablo 2 shows no sky, so the rays are painted: smooth noise spread around a sun that stands above the screen. 20.0 sets how many shafts there are, the four numbers after uSky are their strength by day, sunset, sunrise and night, and rayColor is their colour. Because they are painted, walls and trees do not block them. Caves and crypts have none.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [
+   "1.14d"
+  ],
+  "note": "The patch fits the Redivivus source at commit 195cba8 with act1-mood already applied. Other versions need their own."
+ }
+}
