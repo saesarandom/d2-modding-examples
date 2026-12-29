@@ -1,0 +1,29 @@
+{
+ "id": "monster-life-numbers",
+ "title": "Monster life in numbers",
+ "effect": "The bar at the top shows a monster's exact life next to its name, such as Fallen 3 / 4.",
+ "how": "Engine code",
+ "scores": {
+  "skill": 3,
+  "work": 1,
+  "effect": 3,
+  "reach": 4,
+  "risk": 1
+ },
+ "steps": [
+  "Get the 1.14d source: git clone https://github.com/jaenster/redivivus",
+  "Save the code below as monster-life-numbers.patch in that folder and run: git apply monster-life-numbers.patch",
+  "Build it as docs/building.md says and put build/d2.exe next to Game.exe in a copy of your 1.14 game.",
+  "Point at any monster."
+ ],
+ "tables": [],
+ "code": "diff --git a/Source/D2Client/UI/ui.cpp b/Source/D2Client/UI/ui.cpp\nindex e109a07..e3e840e 100644\n--- a/Source/D2Client/UI/ui.cpp\n+++ b/Source/D2Client/UI/ui.cpp\n@@ -4755,6 +4755,15 @@ void __fastcall DrawMonsterHealthBar(::UNIT * pUnit) {\n       }\n       D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));\n       const int32_t nHpBarValue = GetMonsterHpBarValue(pUnit);\n+      // The client only knows the life in percent. In single player the game itself runs in the same program and knows it exactly.\n+      ::UNIT* pServerUnit = bDead ? nullptr : D2Game::QServerFindUnitInFirstActiveGame(UNIT_MONSTER, UnitGetId(pUnit));\n+      if (pServerUnit) {\n+        char szLife[32];\n+        uint16_t wszLife[32];\n+        wsprintfA(szLife, \"%d / %d \", D2Common::Stats::StatsEx::StatsGetCurrentStat(pServerUnit, STATS_HITPOINTS, 0) >> 8, D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pServerUnit) >> 8);\n+        D2Lang::Unicode::UNISYS::win2Unicode(wszLife, szLife, _countof(wszLife));\n+        D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, wszLife);\n+      }\n       int nNameColor = 0;\n       if (UNIT::Monster::IsMonsterUnique(pUnit)) {\n         nNameColor = 4;\n",
+ "status": "Seen working in a Linux build, the Windows build is not tried yet",
+ "note": "The part of the game that draws only knows the life in percent, so the patch reads the real number from the game itself. That works in single player only, elsewhere the bar stays as it was. Life is stored in 256ths, that is why the code has >> 8.",
+ "versions": {
+  "for": "1.14d",
+  "values_match": [],
+  "tested_in_game": [],
+  "note": "The patch fits the Redivivus source at commit 195cba8, other versions need their own."
+ }
+}
